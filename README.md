@@ -33,7 +33,7 @@ Aplikasinya belum memakai sertifikat berbayar, jadi Windows, Mac, dan Android me
 
 ## Panduan
 
-[Panduan pemakaian lengkap](docs/PANDUAN.md). Versi ringkasnya ada di dalam aplikasi, tombol **Panduan**.
+Panduan pemakaian lengkap ada di [creator.bedaunik.com/panduan.html](https://creator.bedaunik.com/panduan.html) dan di [docs/PANDUAN.md](docs/PANDUAN.md). Versi ringkasnya ada di dalam aplikasi, tombol **Panduan**.
 
 ## Untuk pengembang
 
@@ -44,6 +44,7 @@ cd desktop && npm ci && npm start   # menjalankan aplikasi desktop
 
 | Folder | Isi |
 |---|---|
+| `docs/PANDUAN.md` | Isi panduan. Halaman panduan di situs dibuat dari file ini |
 | `app/` | Editor: tampilan, mesin gambar, template |
 | `desktop/` | Pembungkus Electron untuk Windows, Mac, dan Linux |
 | `android/` | Pembungkus WebView untuk Android |

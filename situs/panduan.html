@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Panduan Bedaunik Carousel Creator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--KEPALA-->
+<style>
+@font-face{font-family:Bricolage;font-weight:700;src:url(B700) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;font-weight:800;src:url(B800) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-weight:400;src:url(N400) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-weight:700;src:url(N700) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:500;src:url(ZEN500) format("woff2");font-display:swap}
+:root{--o:#e74c3c;--od:#c0392b;--k:#18181a;--s:#5b5b60;--g:#e3e3e6}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 1.1875rem/1.6 Newsreader,Georgia,serif;color:var(--k);background:#fff}
+a{color:inherit;text-underline-offset:.2em}img{max-width:100%;height:auto;display:block}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(20px,4vw,40px)}
+h1,h2,h3,nav,aside,summary,th,footer,h2 i,li::marker{font-family:Bricolage,sans-serif;font-weight:700}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:6px}
+.at{background:var(--o);color:#fff;padding-bottom:clamp(36px,5vw,64px)}.at :focus-visible{outline-color:#fff}
+nav{display:flex;align-items:center;gap:26px;padding-block:18px;font-size:1.17rem}nav .lg{display:flex;gap:10px;align-items:center;margin-right:auto;line-height:1.2}
+nav svg{width:34px;flex:none}nav a{text-decoration:none;padding:10px 0}nav a:not(.lg):hover{text-decoration:underline}
+h1{font-size:clamp(2.7rem,6.4vw,5rem);line-height:1;font-weight:800;margin-top:clamp(24px,4vw,52px);text-wrap:balance}
+.at p{font-size:1.4rem;line-height:1.42;max-width:32em;margin-top:18px}
+.is{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:start;padding-block:clamp(36px,5vw,64px)}
+aside{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;font-size:1rem;line-height:1.35}
+aside ol,.df ol{list-style:none;padding:0}aside a,.df a{display:block;padding:7px 12px;text-decoration:none;border-radius:8px;color:var(--s)}
+aside a:hover,.df a:hover{color:var(--k);background:#f4f4f5}aside a.on{color:#fff;background:var(--k)}
+.df{display:none}
+.df+section{margin-top:44px}main section+section{margin-top:clamp(56px,7vw,88px)}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;font-weight:800;text-wrap:balance}h2 i{font-style:normal;color:var(--o);margin-right:.4em}
+h3{font-size:1.45rem;line-height:1.25;margin-top:44px}
+main p,main ul,main ol,main pre,main .tb{margin-top:16px;max-width:40em}main ul,main ol{padding-left:1.35em}main li{margin-top:8px;padding-left:.25em}main ul li::marker{color:var(--o)}main li p{margin:0}
+main ol{list-style:none;padding:0;counter-reset:n}main ol>li{counter-increment:n;position:relative;padding-left:46px;min-height:32px;margin-top:14px}
+main ol>li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--od);color:#fff;font:700 1rem/30px Bricolage,sans-serif;text-align:center}
+figure{margin-top:28px}figure img{width:100%;border-radius:12px;box-shadow:0 0 0 1px #0002}figure a{display:block}
+code{font:500 .86em/1.5 Zen,sans-serif;background:#f1f1f3;border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}
+pre{background:var(--k);color:#fff;border-radius:14px;padding:20px 22px;overflow-x:auto}pre code{background:none;padding:0;color:inherit;font-size:1rem;line-height:1.65;overflow-wrap:normal}
+.tb{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--g)}th{font-size:1rem}td:first-child{white-space:nowrap}
+footer{background:var(--k);color:#b9b9be;padding-block:36px}footer .w{display:flex;flex-wrap:wrap;gap:12px 28px}footer span{margin-right:auto}footer a{padding:4px 0}footer :focus-visible{outline-color:#fff}
+@media(max-width:860px){.is{grid-template-columns:minmax(0,1fr);gap:36px}aside{display:none}.df{display:block;border-block:1px solid var(--g);padding:16px 0}.df summary{font-size:1.2rem;cursor:pointer}.df ol{margin-top:8px}.df a{font-family:Bricolage,sans-serif;font-weight:700;padding:11px 0}nav{gap:18px}nav a.hp{display:none}
+ .g2{overflow-x:auto;margin-inline:calc(-1*clamp(20px,4vw,40px));padding-inline:clamp(20px,4vw,40px)}.g2 a{width:760px}td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{aside,.df,nav a:not(.lg),footer{display:none}.is{display:block}.at{background:none;color:#000}section,figure{break-inside:avoid}}
+</style></head><body>
+<header class="at"><div class="w">
+ <nav aria-label="Utama"><a class="lg" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="10" y="3" width="15" height="19" rx="3.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="3" y="6" width="15" height="19" rx="3.5" fill="#fff"/><path d="M8 15.500h5m-2.500-2.500 2.500 2.500-2.500 2.500" stroke="#e74c3c" stroke-width="1.800" fill="none"/></svg>Bedaunik Carousel Creator</a><a class="hp" href="demo/">Coba di browser</a><a href="./#unduh">Unduh</a></nav>
+ <h1>Panduan pemakaian</h1><p><!--LEAD--></p>
+</div></header>
+<div class="w is">
+<aside aria-label="Daftar isi"><ol><!--DAFTAR--></ol></aside>
+<main><details class="df"><summary>Daftar isi</summary><ol><!--DAFTAR--></ol></details>
+<!--ISI-->
+</main></div>
+<footer><div class="w"><span>Bedaunik Carousel Creator</span><a href="./">Halaman depan</a><a href="REPO">GitHub</a><a href="REPO/issues">Lapor masalah</a><a href="https://www.instagram.com/beda.unik/">Instagram</a></div></footer>
+<script>
+const df=document.querySelector('.df');df.addEventListener('click',e=>{if(e.target.closest('a'))df.open=false});
+document.querySelectorAll('figure').forEach(f=>f.classList.add('g2'));
+const L=[...document.querySelectorAll('aside a')],S=[...document.querySelectorAll('main section')];
+const tanda=()=>{let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=S.length-1;L.forEach((a,i)=>{const on=i==k;if(on!=a.classList.contains('on')){a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on&&a.offsetParent){const p=a.closest('aside');if(a.offsetTop<p.scrollTop||a.offsetTop+a.offsetHeight>p.scrollTop+p.clientHeight)p.scrollTop=a.offsetTop-60}}})};
+addEventListener('scroll',tanda,{passive:true});tanda();
+</script></body></html>

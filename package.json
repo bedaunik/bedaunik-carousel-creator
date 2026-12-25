@@ -103,5 +103,8 @@
     "@mediabunny/aac-encoder": "1.66.8",
     "heic-to": "1.6.7",
     "mediabunny": "1.66.8"
+  },
+  "devDependencies": {
+    "marked": "18.0.7"
   }
 }

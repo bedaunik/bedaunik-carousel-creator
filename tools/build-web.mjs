@@ -1,5 +1,5 @@
 // Situs creator.bedaunik.com. Hasil: www-web/ (halaman depan dari situs/) dan www-web/demo/ (aplikasi, font dan pustaka diunduh saat dipakai)
-import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import {createHash} from 'node:crypto';
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import {createHash} from 'node:crypto';import {marked} from 'marked';
 const SITUS='https://creator.bedaunik.com/',URL_=SITUS+'demo/',REPO='https://github.com/bedaunik/bedaunik-carousel-creator';
 const root=path.resolve(import.meta.dirname,'..'),P=(...a)=>path.join(root,...a),R=f=>fs.readFileSync(P(f),'utf8'),web=P('www-web'),out=path.join(web,'demo');
 fs.rmSync(web,{recursive:true,force:true});for(const d of['font','lib'])fs.mkdirSync(path.join(out,d),{recursive:true});
@@ -37,8 +37,18 @@ addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GE
 `);
 // halaman depan
 const pz=js.match(/function parseNaskah\(t\)\{[\s\S]*?\}\)\}\n/)[0],fz=(n,w)=>'demo/'+(pack[n].find(x=>x[0]==w&&x[1]=='l')||(()=>{throw Error('font '+n+w)})())[2],T='Bedaunik Carousel Creator';
-let d=R('situs/index.html').replace('<!--KEPALA-->',`<meta name="description" content="${D}"><link rel="canonical" href="${SITUS}"><meta name="theme-color" content="#e74c3c"><link rel="icon" href="demo/icon.png">
-<meta property="og:type" content="website"><meta property="og:url" content="${SITUS}"><meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:image" content="${SITUS}og.jpg"><meta name="twitter:card" content="summary_large_image">`)
- .replace('/*PARSE*/',()=>pz).replace(/\b([BN])(400|700|800)\b/g,(_,k,w)=>{const s=k=='B'?'bricolage-grotesque':'newsreader',to=`${s}-${w}.woff2`;fs.copyFileSync(P('node_modules/@fontsource',s,'files',`${s}-latin-${w}-normal.woff2`),path.join(web,to));return to}).replace('ZEN500',fz('Zen Kaku Gothic New',500)).replace('ZEN700',fz('Zen Kaku Gothic New',700)).replaceAll('UNDUH/',REPO+'/releases/latest/download/').replaceAll('REPO/',REPO+'/').replaceAll('"REPO"','"'+REPO+'"');
-fs.writeFileSync(path.join(web,'index.html'),d);for(const f of fs.readdirSync(P('situs')))if(f!='index.html')fs.copyFileSync(P('situs',f),path.join(web,f));fs.copyFileSync(P('docs/gambar/editor.jpg'),path.join(web,'editor.jpg'));
+const isi=h=>h.replace('/*PARSE*/',()=>pz).replace(/\b([BN])(400|700|800)\b/g,(_,k,w)=>{const s=k=='B'?'bricolage-grotesque':'newsreader',to=`${s}-${w}.woff2`;fs.copyFileSync(P('node_modules/@fontsource',s,'files',`${s}-latin-${w}-normal.woff2`),path.join(web,to));return to}).replace('ZEN500',fz('Zen Kaku Gothic New',500)).replace('ZEN700',fz('Zen Kaku Gothic New',700)).replaceAll('UNDUH/',REPO+'/releases/latest/download/').replaceAll('REPO/',REPO+'/').replaceAll('"REPO"','"'+REPO+'"');
+const kepala=(t,k,u)=>`<meta name="description" content="${k}"><link rel="canonical" href="${u}"><meta name="theme-color" content="#e74c3c"><link rel="icon" href="demo/icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="${u}"><meta property="og:title" content="${t}"><meta property="og:description" content="${k}"><meta property="og:image" content="${SITUS}og.jpg"><meta name="twitter:card" content="summary_large_image">`;
+const d=isi(R('situs/index.html').replace('<!--KEPALA-->',kepala(T,D,SITUS)));
+// panduan: isinya dari docs/PANDUAN.md, tampilannya dari situs/panduan.html
+{const md=R('docs/PANDUAN.md'),bag=md.split(/\n(?=## )/),slug=t=>t.toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').trim().replace(/ /g,'-'),daftar=[];
+ const lead=bag[0].split('\n').filter(l=>l&&!/^(#|\d)/.test(l)).join(' ');
+ const badan=bag.slice(1).map(b=>{const t=b.match(/^## (.+)/)[1],[,n,j]=t.match(/^(\d+)\. (.+)/);daftar.push(`<li><a href="#${slug(t)}">${j}</a></li>`);
+  return `<section id="${slug(t)}"><h2><i>${n}</i>${j}</h2>${marked.parse(b.replace(/^## .+\n/,''))}</section>`}).join('\n')
+  .replace(/<p><img src="gambar\/([\w-]+\.jpg)" alt="([^"]*)"><\/p>/g,(_,f,a)=>{fs.mkdirSync(path.join(web,'gambar'),{recursive:true});const p=P('docs/gambar',f),b=fs.readFileSync(p);fs.copyFileSync(p,path.join(web,'gambar',f));
+   let i=2;while(!(b[i]==255&&b[i+1]>=0xc0&&b[i+1]<=0xc2))i+=2+b.readUInt16BE(i+2);return `<figure><a href="gambar/${f}" aria-label="Perbesar gambar: ${a}"><img src="gambar/${f}" width="${b.readUInt16BE(i+7)}" height="${b.readUInt16BE(i+5)}" loading="lazy" alt="${a}"></a></figure>`})
+  .replace(/<table>/g,'<div class="tb"><table>').replace(/<\/table>/g,'</table></div>');
+ fs.writeFileSync(path.join(web,'panduan.html'),isi(R('situs/panduan.html').replace('<!--KEPALA-->',kepala('Panduan '+T,'Cara memakai Bedaunik Carousel Creator, dari proyek pertama, brand kit, sampai ekspor.',SITUS+'panduan.html')).replace('<!--LEAD-->',()=>lead).replaceAll('<!--DAFTAR-->',()=>daftar.join('')).replace('<!--ISI-->',()=>badan)))}
+fs.writeFileSync(path.join(web,'index.html'),d);for(const f of fs.readdirSync(P('situs')))if(!f.endsWith('.html'))fs.copyFileSync(P('situs',f),path.join(web,f));fs.copyFileSync(P('docs/gambar/editor.jpg'),path.join(web,'editor.jpg'));
 console.log('www-web',v,Object.keys(pack).length,'font');
