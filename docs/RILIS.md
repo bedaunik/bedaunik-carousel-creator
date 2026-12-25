@@ -1,4 +1,6 @@
-Yang baru:
+Versi 1.2.1: tombol **+** di baris slide langsung menambah slide baru.
+
+Yang baru sejak 1.2.0:
 
 - 12 template baru, seperti resep, menu, properti, ringkasan materi, portofolio, dan komik pendek (total 40)
 - 17 layout baru, seperti balon chat, panel komik, potongan tiket, kalender, garis waktu, dan polling (total 63)
