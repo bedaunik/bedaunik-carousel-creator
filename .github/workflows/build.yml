@@ -6,6 +6,11 @@ on:
         description: Terbitkan sebagai rilis (contoh v1.0.0), kosongkan untuk uji saja
         required: false
         default: ''
+      platform:
+        description: Platform yang dibangun
+        type: choice
+        options: [semua, android]
+        default: semua
   push:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**']
@@ -30,6 +35,7 @@ jobs:
         with: { name: rilis-offline, path: offline/* }
   desktop:
     needs: web
+    if: inputs.platform != 'android'
     strategy:
       fail-fast: false
       matrix: { os: [windows-latest, macos-latest, ubuntu-latest] }
@@ -98,7 +104,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: rilis-android, path: android/out/*.apk, if-no-files-found: ignore }
   release:
-    if: github.event_name == 'workflow_dispatch' && inputs.release != ''
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.release != '' && needs.android.result == 'success' && (needs.desktop.result == 'success' || inputs.platform == 'android') }}
     needs: [web, desktop, android]
     runs-on: ubuntu-latest
     permissions: { contents: write }
@@ -108,7 +114,11 @@ jobs:
         with: { pattern: rilis-*, path: rilis, merge-multiple: true }
       - name: Terbitkan
         run: |
-          ls -la rilis; (cd rilis && sha256sum * > SHA256SUMS.txt)
+          ls -la rilis
+          (cd rilis && sha256sum * > /tmp/baru.txt)
+          # rilis sebagian: pertahankan sidik file lain yang sudah terbit
+          gh release download "$TAG" -p SHA256SUMS.txt -O /tmp/lama.txt 2>/dev/null || touch /tmp/lama.txt
+          awk 'NR==FNR{b[$2]=1;print;next} !($2 in b)' /tmp/baru.txt /tmp/lama.txt | sort -k2 > rilis/SHA256SUMS.txt
           [ -f rilis/Bedaunik-Carousel-Creator-Android.apk ] || sed -i 's/^| Android 10 ke atas .*/| Android 10 ke atas | menyusul |/' docs/RILIS.md
           if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" rilis/* --clobber && gh release edit "$TAG" --notes-file docs/RILIS.md
           else gh release create "$TAG" rilis/* --title "Bedaunik Carousel Creator $TAG" --notes-file docs/RILIS.md --target "$GITHUB_SHA"; fi
