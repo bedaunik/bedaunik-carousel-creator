@@ -1,0 +1,50 @@
+# Bedaunik Carousel Creator
+
+Pembuat carousel untuk Instagram dan media sosial lain. Jalan offline di Windows, Mac, Linux, dan Android. Tanpa akun, dan datamu tetap di perangkatmu.
+
+![Editor](docs/gambar/editor.jpg)
+
+## Unduh
+
+| Perangkat | File |
+|---|---|
+| Windows 10 dan 11 | [Bedaunik-Carousel-Creator-Windows.exe](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Windows.exe) |
+| Mac Apple Silicon (M1 ke atas) | [Bedaunik-Carousel-Creator-Mac-arm64.dmg](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Mac-arm64.dmg) |
+| Mac Intel | [Bedaunik-Carousel-Creator-Mac-x64.dmg](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Mac-x64.dmg) |
+| Ubuntu, Debian, Mint | [Bedaunik-Carousel-Creator-Linux.deb](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Linux.deb) |
+| Linux lainnya | [Bedaunik-Carousel-Creator-Linux.AppImage](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Linux.AppImage) |
+| Android 10 ke atas | [Bedaunik-Carousel-Creator-Android.apk](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Android.apk) |
+| Tanpa pasang, lewat Chrome atau Edge | [Bedaunik-Carousel-Creator-Offline.html](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Offline.html) |
+
+Aplikasinya belum memakai sertifikat berbayar, jadi Windows, Mac, dan Android menampilkan peringatan saat pertama dibuka. [Cara memasangnya ada di panduan](docs/PANDUAN.md#1-memasang).
+
+## Yang bisa dilakukan
+
+- Mulai dari 28 template dan 46 layout, atau tempel naskah dan langsung jadi slide
+- 63 font termasuk Jepang, 15 tema, 30 gradasi, dan font unggahan sendiri
+- Foto dan video di dalam slide, ekspor PNG, JPG, MP4 bersuara, ZIP, dan PDF
+- Simpan draft artikel dan ubah jadi carousel
+- Brand kit untuk lebih dari satu akun
+- Cadangan otomatis ke folder di laptop
+
+## Panduan
+
+[Panduan pemakaian lengkap](docs/PANDUAN.md). Versi ringkasnya ada di dalam aplikasi, tombol **Panduan**.
+
+## Untuk pengembang
+
+```bash
+npm ci && npm run build        # membuat www/index.html, bisa langsung dibuka di Chrome
+cd desktop && npm ci && npm start   # menjalankan aplikasi desktop
+```
+
+| Folder | Isi |
+|---|---|
+| `app/` | Editor: tampilan, mesin gambar, template |
+| `desktop/` | Pembungkus Electron untuk Windows, Mac, dan Linux |
+| `android/` | Pembungkus WebView untuk Android |
+| `tools/` | Penggabung halaman offline dan uji otomatis |
+
+Setiap perubahan di `main` dibangun dan diuji otomatis di keempat platform. Untuk merilis, buka **Actions**, **Build**, **Run workflow**, lalu isi nomor versinya.
+
+Pustaka dan font pihak ketiga tercatat di [THIRD_PARTY.md](THIRD_PARTY.md).

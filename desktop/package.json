@@ -1,0 +1,21 @@
+{
+  "name": "bedaunik-carousel-creator",
+  "productName": "Bedaunik Carousel Creator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pembuat carousel offline",
+  "author": "Bedaunik <bedaunik@users.noreply.github.com>",
+  "homepage": "https://github.com/bedaunik/bedaunik-carousel-creator",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "com.bedaunik.carousel",
+    "files": ["main.js", "preload.js", "www/**"],
+    "electronLanguages": ["en-US", "id"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "artifactName": "Bedaunik-Carousel-Creator-Windows.${ext}" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "deleteAppDataOnUninstall": false },
+    "mac": { "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }], "identity": "-", "hardenedRuntime": false, "gatekeeperAssess": false, "category": "public.app-category.graphics-design", "artifactName": "Bedaunik-Carousel-Creator-Mac-${arch}.${ext}" },
+    "linux": { "target": [{ "target": "AppImage", "arch": ["x64"] }, { "target": "deb", "arch": ["x64"] }], "category": "Graphics", "artifactName": "Bedaunik-Carousel-Creator-Linux.${ext}", "executableName": "bedaunik-carousel-creator" }
+  }
+}

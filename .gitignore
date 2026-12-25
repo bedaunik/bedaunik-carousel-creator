@@ -1,0 +1,11 @@
+node_modules/
+www/
+desktop/dist/
+desktop/www/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+*.jks
+*.keystore
+.DS_Store

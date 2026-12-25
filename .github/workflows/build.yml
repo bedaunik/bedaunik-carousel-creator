@@ -1,0 +1,101 @@
+name: Build
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Terbitkan sebagai rilis (contoh v1.0.0), kosongkan untuk uji saja
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: mkdir offline && cp www/index.html offline/Bedaunik-Carousel-Creator-Offline.html
+      - uses: actions/upload-artifact@v4
+        with: { name: www, path: www/index.html }
+      - uses: actions/upload-artifact@v4
+        with: { name: rilis-offline, path: offline/* }
+  desktop:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-latest, macos-latest, ubuntu-latest] }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: www, path: desktop/www }
+      - run: npm ci
+        working-directory: desktop
+      - name: Uji aplikasi
+        shell: bash
+        working-directory: desktop
+        run: |
+          export BCC_SMOKE="$(node -p "require('path').resolve('../tools/smoke.js')")"
+          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a npx electron . --no-sandbox 2>&1 | tee log.txt; else npx electron . 2>&1 | tee log.txt; fi
+          grep -q 'BCC_HASIL.*"ok":true' log.txt
+      - run: npx electron-builder --publish never
+        working-directory: desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rilis-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - uses: actions/download-artifact@v4
+        with: { name: www, path: android/app/src/main/assets/www }
+      - run: mkdir -p app/src/debug/assets && cp ../tools/smoke.js app/src/debug/assets/ && gradle assembleDebug
+        working-directory: android
+      - name: Aktifkan KVM
+        run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Uji di emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash tools/uji-android.sh
+      - name: Siapkan kunci
+        env: { KS: '${{ secrets.BCC_KEYSTORE_BASE64 }}' }
+        run: if [ -n "$KS" ]; then echo "$KS" | base64 -d > "$RUNNER_TEMP/bcc.jks"; echo "BCC_KEYSTORE=$RUNNER_TEMP/bcc.jks" >> "$GITHUB_ENV"; else echo "::warning::Kunci tanda tangan belum diatur"; fi
+      - run: gradle assembleRelease && mkdir -p out && cp app/build/outputs/apk/release/*.apk out/Bedaunik-Carousel-Creator-Android.apk && $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs out/*.apk
+        working-directory: android
+        env: { BCC_KEYSTORE_PASSWORD: '${{ secrets.BCC_KEYSTORE_PASSWORD }}' }
+      - uses: actions/upload-artifact@v4
+        with: { name: rilis-android, path: android/out/*.apk }
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.release != ''
+    needs: [web, desktop, android]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: rilis-*, path: rilis, merge-multiple: true }
+      - run: ls -la rilis && (cd rilis && sha256sum * > SHA256SUMS.txt) && gh release create "$TAG" rilis/* --title "Bedaunik Carousel Creator $TAG" --notes-file docs/RILIS.md --target "$GITHUB_SHA"
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.release }}' }

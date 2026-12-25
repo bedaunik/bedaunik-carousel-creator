@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id" style="color-scheme:dark"><head><meta charset="utf-8">
+<title>Bedaunik Carousel Creator</title>
+<meta name="claude:search" content="Editor carousel serbaguna untuk media sosial. Pilih template atau layout, tempel naskah jadi slide, atur font, tema warna, foto, dan video, lalu ekspor PNG, JPG, MP4, ZIP, atau PDF. Ada tempat menyimpan draft artikel yang bisa diubah jadi carousel. Tampilan gelap minimalis dengan kanvas di tengah, daftar slide di bawah, dan panel di samping. Mirip Canva versi ringkas, carousel maker, carousel studio.">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="app.css"></head>
+<body>
+<header>
+ <div id="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="10" y="3" width="15" height="19" rx="3.500" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/><rect x="3" y="6" width="15" height="19" rx="3.500" fill="#ff4f1f" stroke="none"/><path d="M8 12h5M8 16h5m-2-2 2 2-2 2" stroke="#fff" stroke-width="1.800" fill="none"/></svg><span><strong>Bedaunik</strong> Carousel Creator</span></div>
+ <button class="ic" data-act="projects" aria-label="Carousel saya" title="Carousel saya"><i data-i="folder"></i></button>
+ <input id="pname" aria-label="Nama carousel" maxlength="80" autocomplete="off">
+ <span id="saved" role="status"></span><button id="bk" data-act="bkgo" hidden></button>
+ <button class="ic" id="undo" data-act="undo" aria-label="Urungkan" title="Urungkan"><i data-i="undo"></i></button>
+ <button class="ic" id="redo" data-act="redo" aria-label="Ulangi" title="Ulangi"><i data-i="redo"></i></button>
+ <button class="ic" data-act="preview" aria-label="Pratinjau" title="Pratinjau"><i data-i="eye"></i></button>
+ <button class="go" data-act="export"><i data-i="down"></i><span>Ekspor</span></button>
+</header>
+<main>
+ <div id="rail" role="toolbar" aria-label="Tambah">
+  <button data-act="naskah" class="hot"><i data-i="paper"></i>Naskah</button>
+  <button data-act="tulis"><i data-i="book"></i>Tulisan</button>
+  <button data-act="tpl"><i data-i="layout"></i>Template</button>
+  <button data-act="add-text"><i data-i="text"></i>Teks</button>
+  <button data-act="add-img"><i data-i="photo"></i>Media</button>
+  <button data-act="yt"><i data-i="rec"></i>YouTube</button>
+  <div><button data-act="add-label" title="Label" aria-label="Label"><i data-i="tag"></i></button><button data-act="add-box" title="Blok" aria-label="Blok"><i data-i="box"></i></button><button data-act="add-circle" title="Lingkaran" aria-label="Lingkaran"><i data-i="circle"></i></button><button data-act="add-line" title="Garis" aria-label="Garis"><i data-i="line"></i></button><button data-act="add-arrow" title="Panah" aria-label="Panah"><i data-i="arrow"></i></button><button data-act="many" title="Pilih banyak" aria-label="Pilih banyak"><i data-i="many"></i></button></div>
+  <button data-act="guide" class="end"><i data-i="help"></i>Panduan</button>
+ </div>
+ <div id="tools" role="toolbar" aria-label="Alat"></div>
+ <section id="stage" aria-label="Kanvas">
+  <div id="page"><canvas id="cv"></canvas><div id="ov"><div id="safe" hidden></div><b id="gx" hidden></b><b id="gy" hidden></b><div id="mo"></div><div id="mq" hidden></div><div id="sel" hidden></div></div></div>
+  <div id="zoom"><button class="ic" data-act="z-out" aria-label="Perkecil"><i data-i="minus"></i></button><button id="zp" data-act="z-fit" title="Pas layar" aria-label="Pas layar">100%</button><button class="ic" data-act="z-in" aria-label="Perbesar"><i data-i="plus"></i></button></div>
+  <button class="ic" id="play" data-act="play" aria-label="Putar video" hidden></button>
+ </section>
+ <div id="strip"><div id="thumbs"></div>
+  <div id="sact">
+   <button class="ic" data-act="s-dup" aria-label="Duplikat slide" title="Duplikat slide"><i data-i="copy"></i></button>
+   <button class="ic" data-act="s-left" aria-label="Geser slide ke kiri" title="Geser ke kiri"><i data-i="left"></i></button>
+   <button class="ic" data-act="s-right" aria-label="Geser slide ke kanan" title="Geser ke kanan"><i data-i="right"></i></button>
+   <button class="ic" data-act="s-del" aria-label="Hapus slide" title="Hapus slide"><i data-i="trash"></i></button>
+  </div></div>
+ <aside id="panel"><div id="pbody"></div></aside>
+ <nav id="tabs">
+  <button data-tab="layout"><i data-i="layout"></i>Layout</button>
+  <button data-tab="edit"><i data-i="pencil"></i>Edit</button>
+  <button data-tab="gaya"><i data-i="palette"></i>Gaya</button>
+  <button data-tab="atur"><i data-i="sliders"></i>Atur</button>
+ </nav>
+</main>
+<dialog id="dlg"><div class="dh"><h2 id="dt" tabindex="-1"></h2><button class="ic" data-act="close" aria-label="Tutup"><i data-i="x"></i></button></div><div id="db"></div></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="fmedia" accept="image/*,video/*" multiple hidden>
+<input type="file" id="ffont" accept=".ttf,.otf,.woff,.woff2" hidden>
+<input type="file" id="fproj" accept=".zip,application/zip" hidden>
+<script src="data.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>
