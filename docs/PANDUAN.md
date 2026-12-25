@@ -58,7 +58,7 @@ Satu carousel paling banyak 20 slide.
 ![Editor](gambar/editor.jpg)
 
 - **Menulis:** klik dua kali teksnya.
-- **Memindah dan mengubah ukuran:** klik elemen, lalu seret atau tarik sudutnya. Titik oranye untuk memutar.
+- **Memindah dan mengubah ukuran:** klik elemen, lalu seret atau tarik sudutnya. Titik merah untuk memutar.
 - **Mengganti susunan:** tab **Layout**. Teks dan foto ikut pindah.
 - **Mengurutkan slide:** seret gambar kecil di bawah. Di HP, tahan sebentar dulu.
 - **Memilih banyak:** tahan **Shift** sambil klik, atau seret kotak dari area kosong. Di HP, pakai **Pilih banyak**. Setelah itu bisa diratakan atau dijadikan grup.
