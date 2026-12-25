@@ -11,6 +11,9 @@ on:
     paths-ignore: ['**.md', 'docs/**']
 permissions:
   contents: read
+concurrency:
+  group: build-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 jobs:
   web:
     runs-on: ubuntu-latest
@@ -71,7 +74,7 @@ jobs:
       - run: mkdir -p app/src/debug/assets && cp ../tools/smoke.js app/src/debug/assets/ && gradle assembleDebug
         working-directory: android
       - name: Aktifkan KVM
-        run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+        run: sudo apt-get install -y imagemagick >/dev/null; echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Uji di emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
