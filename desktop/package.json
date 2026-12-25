@@ -1,7 +1,7 @@
 {
   "name": "bedaunik-carousel-creator",
   "productName": "Bedaunik Carousel Creator",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Pembuat carousel offline",
   "author": "Bedaunik <bedaunik@users.noreply.github.com>",
