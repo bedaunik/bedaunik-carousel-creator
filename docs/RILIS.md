@@ -1,4 +1,9 @@
-Rilis pertama untuk Windows, Mac, Linux, dan Android. Semuanya jalan offline.
+Yang baru:
+
+- Warna aplikasi dan ikon sekarang terakota
+- Tambahan 25 font (total 88) dan 24 pasangan font judul dan isi, dikelompokkan jadi Modern, Tegas, Elegan, Hangat, dan Rapi
+
+Carousel lama tetap memakai warna dan font yang sudah dipilih.
 
 | Perangkat | File |
 |---|---|

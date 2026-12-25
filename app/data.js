@@ -3,8 +3,8 @@ const SIZES=[['4:5',1080,1350],['3:4',1080,1440],['1:1',1080,1080],['9:16',1080,
 
 // bg, text, soft, b1 (blok 1), b2 (blok 2), accent, card
 const THEMES=[
- ['Terang','#ffffff','#141414','#6b6b6b','#f1f1ef','#dcdcd8','#ff4f1f','#f5f5f3'],
- ['Gelap','#121212','#f7f7f5','#a5a5a0','#242424','#3a3a3a','#ff6a3d','#1f1f1f'],
+ ['Terang','#ffffff','#141414','#6b6b6b','#f1f1ef','#dcdcd8','#b9563a','#f5f5f3'],
+ ['Gelap','#121212','#f7f7f5','#a5a5a0','#242424','#3a3a3a','#d4714f','#1f1f1f'],
  ['Kobalt','#2f55e8','#ffffff','#d5deff','#2443c2','#6f8bf5','#ffe14a','#ffffff'],
  ['Mentega','#ffd84d','#1d1a0c','#6b5d1c','#f3c61f','#ffeb9c','#d9301a','#fff8dc'],
  ['Tomat','#e8432d','#fff6ef','#ffd3c6','#c93320','#ff8068','#ffe27a','#fff6ef'],
@@ -34,13 +34,17 @@ const PATS=[['','Polos'],['dot','Titik'],['grid','Kotak'],['line','Garis'],['dia
 // [nama, kelompok, bobot]
 const FONTS=[
  ['Zen Kaku Gothic New','Jepang',[500,900]],['Libre Franklin','Sans',[400,900]],['Schibsted Grotesk','Sans',[400,800]],['Chivo','Sans',[400,900]],['Epilogue','Sans',[400,800]],['Gabarito','Sans',[400,800]],['Rubik','Sans',[400,800]],['Instrument Sans','Sans',[400,700]],['Inter','Sans',[400,800]],['Plus Jakarta Sans','Sans',[400,800]],['DM Sans','Sans',[400,700]],['Poppins','Sans',[400,700]],['Montserrat','Sans',[400,800]],['Manrope','Sans',[400,800]],['Outfit','Sans',[400,700]],['Sora','Sans',[400,700]],['Figtree','Sans',[400,800]],['Work Sans','Sans',[400,700]],['Space Grotesk','Sans',[400,700]],['Urbanist','Sans',[400,800]],['Nunito','Sans',[400,800]],
+ ['Bricolage Grotesque','Sans',[400,800]],['Source Sans 3','Sans',[400,700]],['Open Sans','Sans',[400,800]],['Lato','Sans',[400,900]],['Roboto','Sans',[400,900]],['Hind','Sans',[400,700]],['Quicksand','Sans',[400,700]],['Josefin Sans','Sans',[400,700]],['Karla','Sans',[400,800]],['Mulish','Sans',[400,800]],['IBM Plex Sans','Sans',[400,700]],['Andika','Sans',[400,700]],
+ ['Fjalla One','Tebal',[400]],['Unica One','Tebal',[400]],
+ ['Newsreader','Serif',[400,700]],['Merriweather','Serif',[400,900]],['Libre Baskerville','Serif',[400,700]],['EB Garamond','Serif',[400,700]],['Crimson Text','Serif',[400,700]],['Spectral','Serif',[400,700]],['IBM Plex Serif','Serif',[400,700]],['Arvo','Serif',[400,700]],['Yeseva One','Serif',[400]],['Philosopher','Serif',[400,700]],
+ ['Amatic SC','Tangan',[400,700]],
  ['Anton','Tebal',[400]],['Archivo Black','Tebal',[400]],['Bebas Neue','Tebal',[400]],['Oswald','Tebal',[400,700]],['League Spartan','Tebal',[400,800]],['Barlow Condensed','Tebal',[400,700]],['Syne','Tebal',[400,800]],['Unbounded','Tebal',[400,800]],['Bowlby One','Tebal',[400]],['Rubik Mono One','Tebal',[400]],
  ['Playfair Display','Serif',[400,800]],['DM Serif Display','Serif',[400]],['Source Serif 4','Serif',[400,700]],['Fraunces','Serif',[400,700]],['Lora','Serif',[400,700]],['Instrument Serif','Serif',[400]],['Cormorant Garamond','Serif',[400,700]],['Abril Fatface','Serif',[400]],['Bitter','Serif',[400,700]],['Young Serif','Serif',[400]],
  ['Caveat','Tangan',[400,700]],['Permanent Marker','Tangan',[400]],['Pacifico','Tangan',[400]],['Gochi Hand','Tangan',[400]],['Shadows Into Light','Tangan',[400]],['Kalam','Tangan',[400,700]],
  ['Fredoka','Unik',[400,700]],['Baloo 2','Unik',[400,800]],['Lilita One','Unik',[400]],['Righteous','Unik',[400]],['Bungee','Unik',[400]],['Press Start 2P','Unik',[400]],['Space Mono','Unik',[400,700]],['Special Elite','Unik',[400]],
  ['Noto Sans JP','Jepang',[400,800]],['Zen Maru Gothic','Jepang',[400,700]],['Dela Gothic One','Jepang',[400]],['RocknRoll One','Jepang',[400]],['Yusei Magic','Jepang',[400]],['Reggae One','Jepang',[400]],['Shippori Mincho','Jepang',[400,700]],['DotGothic16','Jepang',[400]]
 ];
-const PAIRS=[['Zen Kaku Gothic New','Zen Kaku Gothic New'],['Libre Franklin','Libre Franklin'],['Shippori Mincho','Zen Kaku Gothic New'],['Anton','Libre Franklin'],['Schibsted Grotesk','Schibsted Grotesk'],['Young Serif','Zen Kaku Gothic New'],['Dela Gothic One','Zen Kaku Gothic New'],['Archivo Black','Work Sans'],['Bebas Neue','Barlow Condensed'],['Chivo','Chivo'],['Lilita One','Nunito'],['Gabarito','Gabarito'],['Playfair Display','Libre Franklin'],['RocknRoll One','Zen Kaku Gothic New']];
+const PAIRS=[['Zen Kaku Gothic New','Zen Kaku Gothic New'],['Libre Franklin','Libre Franklin'],['Shippori Mincho','Zen Kaku Gothic New'],['Anton','Libre Franklin'],['Schibsted Grotesk','Schibsted Grotesk'],['Young Serif','Zen Kaku Gothic New'],['Dela Gothic One','Zen Kaku Gothic New'],['Archivo Black','Work Sans'],['Bebas Neue','Barlow Condensed'],['Chivo','Chivo'],['Lilita One','Nunito'],['Gabarito','Gabarito'],['Playfair Display','Libre Franklin'],['RocknRoll One','Zen Kaku Gothic New'],['Bricolage Grotesque','Newsreader','Modern'],['Montserrat','Hind','Modern'],['Quicksand','Quicksand','Modern'],['Oswald','Merriweather','Tegas'],['Oswald','EB Garamond','Tegas'],['Fjalla One','Libre Baskerville','Tegas'],['Abril Fatface','Poppins','Tegas'],['Arvo','Lato','Tegas'],['Unica One','Crimson Text','Tegas'],['Playfair Display','Source Sans 3','Elegan'],['DM Serif Display','DM Sans','Elegan'],['Yeseva One','Josefin Sans','Elegan'],['Libre Baskerville','Montserrat','Elegan'],['Fraunces','DM Sans','Elegan'],['Instrument Serif','Instrument Sans','Elegan'],['Lora','Roboto','Hangat'],['Lora','Merriweather','Hangat'],['Spectral','Karla','Hangat'],['Philosopher','Mulish','Hangat'],['Amatic SC','Andika','Hangat'],['Source Sans 3','Source Serif 4','Rapi'],['IBM Plex Serif','IBM Plex Sans','Rapi'],['Work Sans','Open Sans','Rapi'],['Montserrat','Crimson Text','Rapi']]; // [judul, isi, kelompok]
 
 // ---- Layout ----
 let _n=0;const uid=()=>Date.now().toString(36)+(_n++).toString(36)+Math.random().toString(36).slice(2,5);

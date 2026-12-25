@@ -25,7 +25,7 @@ Aplikasinya belum memakai sertifikat berbayar, jadi Windows, Mac, dan Android me
 ## Yang bisa dilakukan
 
 - Mulai dari 28 template dan 46 layout, atau tempel naskah dan langsung jadi slide
-- 63 font termasuk Jepang, 15 tema, 30 gradasi, dan font unggahan sendiri
+- 88 font termasuk Jepang, 38 pasangan judul dan isi, 15 tema, 30 gradasi, dan font unggahan sendiri
 - Foto dan video di dalam slide, ekspor PNG, JPG, MP4 bersuara, ZIP, dan PDF
 - Simpan draft artikel dan ubah jadi carousel
 - Brand kit untuk lebih dari satu akun

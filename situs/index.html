@@ -4,50 +4,53 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!--KEPALA-->
 <style>
-@font-face{font-family:Dela;src:url(DELA) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;font-weight:600;src:url(B600) format("woff2");font-display:swap}
+@font-face{font-family:Bricolage;font-weight:800;src:url(B800) format("woff2");font-display:swap}
+@font-face{font-family:Newsreader;font-weight:400;src:url(N400) format("woff2");font-display:swap}
 @font-face{font-family:Zen;font-weight:500;src:url(ZEN500) format("woff2");font-display:swap}
 @font-face{font-family:Zen;font-weight:700;src:url(ZEN700) format("woff2");font-display:swap}
 :root{--o:#b9563a;--k:#18181a;--k2:#242427;--s:#5b5b60;--g:#e3e3e6}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:500 1.0625rem/1.6 Zen,sans-serif;color:var(--k);background:#fff}
+body{font:400 1.1875rem/1.55 Newsreader,Georgia,serif;color:var(--k);background:#fff}
 a{color:inherit;text-underline-offset:.2em}img{max-width:100%;height:auto;display:block}
 .w{max-width:1200px;margin:auto;padding-inline:clamp(20px,4vw,40px)}
-h1,h2{font-family:Dela,Zen,sans-serif;font-weight:400;line-height:1.14;text-wrap:balance}
-h1{font-size:clamp(2.5rem,6.6vw,5.1rem)}h2{font-size:clamp(1.8rem,3.9vw,2.9rem)}h3{font-size:1.25rem;line-height:1.35}
+h1,h2,h3{font-family:Bricolage,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.9rem,7.6vw,6rem);line-height:1}h2{font-size:clamp(2rem,4.4vw,3.3rem)}h3{font-size:1.3rem;line-height:1.3}
+nav,.b,.nk label,.hs b,td:first-child,td a,summary,footer{font-family:Bricolage,sans-serif;font-weight:600}
 :focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:6px}.dk :focus-visible{outline-color:#fff}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:14px;font-weight:700;text-decoration:none;border:0;font-size:1.0625rem;font-family:inherit;cursor:pointer;background:var(--k);color:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:14px;text-decoration:none;border:0;font-size:1.0625rem;cursor:pointer;background:var(--k);color:#fff}
 .b:hover{background:#000}.b.l{background:none;box-shadow:inset 0 0 0 2px #fff;color:#fff}.b.l:hover{background:#ffffff1f}
 .b.o{background:var(--o);color:#fff}.b.o:hover{background:#c76446}
 /* atas */
 .hero{background:var(--o);color:#fff;padding-bottom:clamp(48px,7vw,88px)}
-nav{display:flex;align-items:center;gap:26px;padding-block:18px;font-weight:700}nav .lg{display:flex;gap:10px;align-items:center;text-decoration:none;margin-right:auto;line-height:1.2}
+nav{display:flex;align-items:center;gap:26px;padding-block:18px;font-size:1.0625rem}nav .lg{display:flex;gap:10px;align-items:center;text-decoration:none;margin-right:auto;line-height:1.2}
 nav svg{width:34px;flex:none}nav a:not(.lg){text-decoration:none;padding:10px 0}nav a:not(.lg):hover{text-decoration:underline}
 .top{display:grid;grid-template-columns:1.55fr 1fr;gap:32px 56px;align-items:end;padding-block:clamp(32px,6vw,72px) clamp(36px,5vw,60px)}
-.top p{font-size:1.2rem;max-width:32em}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.top p{font-size:1.3rem;max-width:32em}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 /* coba */
 .coba{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:var(--k);color:#fff;border-radius:26px;overflow:hidden}
-.nk{padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--k2)}.nk label{font-weight:700}
+.nk{padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--k2)}
 textarea{flex:1;min-height:330px;width:100%;resize:vertical;border:0;border-radius:14px;background:var(--k);color:#fff;font:500 1rem/1.6 Zen,sans-serif;padding:18px}
 .nk .b{width:100%}.hs{padding:26px 0 26px 26px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.hero :focus-visible,.ak :focus-visible{outline-color:#fff}.hs b{font-weight:700}#rw{display:flex;gap:16px;overflow-x:auto;padding:4px 26px 14px 0;scroll-snap-type:x proximity;flex:1;align-items:center;scrollbar-color:#555 transparent}
-.sl{flex:none;width:clamp(232px,23vw,292px);aspect-ratio:4/5;background:#fff;color:var(--k);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden;scroll-snap-align:start;font-size:.95rem;line-height:1.45;overflow-wrap:anywhere}
-.sl strong{font-size:1.36rem;line-height:1.24}.sl.c strong{font-size:1.72rem;line-height:1.16}.sl i{font:400 3.3rem/1 Dela;color:var(--o);font-style:normal}.sl span{color:var(--s);white-space:pre-line}
+.hero :focus-visible,.ak :focus-visible{outline-color:#fff}#rw{display:flex;gap:16px;overflow-x:auto;padding:4px 26px 14px 0;scroll-snap-type:x proximity;flex:1;align-items:center;scrollbar-color:#555 transparent}
+.sl{flex:none;width:clamp(232px,23vw,292px);aspect-ratio:4/5;background:#fff;color:var(--k);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden;scroll-snap-align:start;font-size:.95rem;line-height:1.45;font-family:Zen,sans-serif;font-weight:500;overflow-wrap:anywhere}
+.sl strong{font-size:1.36rem;line-height:1.24}.sl.c strong{font-size:1.72rem;line-height:1.16}.sl i{font:700 3.6rem/1 Zen;color:var(--o);font-style:normal}.sl span{color:var(--s);white-space:pre-line}
 .sl ul{padding-left:1.1em;color:var(--s)}.sl li::marker{color:var(--o)}.sl em{align-self:flex-start;background:var(--o);color:#fff;font-style:normal;font-weight:700;border-radius:99px;padding:5px 14px;font-size:.85rem}
-.sl.e{text-align:center;align-items:center}.sl.e em{align-self:center}.hs small{color:#b9b9be;font-size:.92rem;padding-right:26px}
+.sl.e{text-align:center;align-items:center}.sl.e em{align-self:center}.hs small{color:#b9b9be;font-size:1rem;padding-right:26px}
 /* isi */
-section{padding-block:clamp(64px,9vw,120px)}.lead{max-width:36em;margin-top:18px;font-size:1.15rem;color:var(--s)}
+section{padding-block:clamp(64px,9vw,120px)}.lead{max-width:36em;margin-top:18px;font-size:1.3rem;color:var(--s)}
 .gy{display:flex;gap:18px;overflow-x:auto;margin-top:40px;padding:6px max(20px,calc((100vw - 1200px)/2 + 40px)) 20px;scrollbar-width:thin}.gy img{width:clamp(210px,19.5vw,250px);flex:none;border-radius:12px;box-shadow:0 0 0 1px #0001}
 .dk{background:var(--k);color:#fff}.dk .lead{color:#b9b9be}
 .shot{margin-top:44px;border-radius:14px;box-shadow:0 0 0 1px #3a3a3e;width:100%}
 .ft{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:52px;padding:0;list-style:none}.ft p{margin-top:8px;color:#b9b9be}
-.st{display:grid;grid-template-columns:1fr 1.35fr;gap:28px 64px}.st p+p{margin-top:18px}.st div{font-size:1.15rem}
-.un{background:#f4f4f5}table{width:100%;border-collapse:collapse;margin-top:36px}td{padding:16px 0;border-top:1px solid #d6d6da;vertical-align:middle}tr:last-child td{border-bottom:1px solid #d6d6da}td:first-child{font-weight:700;padding-right:16px}td:nth-child(2){color:var(--s);padding-right:16px}td:last-child{text-align:right}
-td a{font-weight:700;display:inline-block;padding:8px 0}tr.me td{background:#fff}tr.me td:first-child{padding-left:18px}tr.me td:last-child{padding-right:18px}tr.me td a{background:var(--o);color:#fff;padding:9px 20px;border-radius:12px;text-decoration:none}
-details{border-top:1px solid var(--g);padding:20px 0}details:last-child{border-bottom:1px solid var(--g)}summary{font-weight:700;font-size:1.15rem;cursor:pointer}details p{margin-top:10px;color:var(--s);max-width:42em}
+.st{display:grid;grid-template-columns:1fr 1.35fr;gap:28px 64px}.st p+p{margin-top:18px}.st div{font-size:1.25rem}
+.un{background:#f4f4f5}table{width:100%;border-collapse:collapse;margin-top:36px}td{padding:16px 0;border-top:1px solid #d6d6da;vertical-align:middle}tr:last-child td{border-bottom:1px solid #d6d6da}td:first-child{padding-right:16px}td:nth-child(2){color:var(--s);padding-right:16px}td:last-child{text-align:right}
+td a{display:inline-block;padding:8px 0}tr.me td{background:#fff}tr.me td:first-child{padding-left:18px}tr.me td:last-child{padding-right:18px}tr.me td a{background:var(--o);color:#fff;padding:9px 20px;border-radius:12px;text-decoration:none}
+details{border-top:1px solid var(--g);padding:20px 0}details:last-child{border-bottom:1px solid var(--g)}summary{font-size:1.2rem;cursor:pointer}details p{margin-top:10px;color:var(--s);max-width:42em}
 .ak{background:var(--o);color:#fff}.ak .w{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}.ak h2{max-width:14em}
 footer{background:var(--k);color:#b9b9be;padding-block:36px}footer .w{display:flex;flex-wrap:wrap;gap:12px 28px}footer span{margin-right:auto}footer a{padding:4px 0}
 @media(max-width:860px){.top,.coba,.st{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:1fr;gap:26px}nav a.hp{display:none}nav{gap:18px}.nk,.hs{padding:18px}.hs{padding-right:0}textarea{min-height:230px;font-size:16px}
- .shotw{overflow-x:auto;margin-inline:calc(-1*clamp(20px,4vw,40px));padding-inline:clamp(20px,4vw,40px)}.shot{width:760px;max-width:none}td:nth-child(2){display:none}.cta .b{flex:1 1 auto}}
+ .shotw{overflow-x:auto;margin-inline:calc(-1*clamp(20px,4vw,40px));padding-inline:clamp(20px,4vw,40px)}.shot{width:760px;max-width:none}td:nth-child(2){display:none}.cta .b{flex:1 1 auto;padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div class="hero"><header class="w">
@@ -75,7 +78,7 @@ Simpan dulu</textarea><button class="b o" id="go">Lanjutkan di demo</button></di
 <section id="fitur"><div class="w"><h2>Isi yang sama, gaya yang beda</h2><p class="lead">Mulai dari 28 template dan 46 layout. Tema, font, dan susunannya bisa diganti kapan saja tanpa mengetik ulang.</p></div>
 <div class="gy" tabindex="0" aria-label="Contoh gaya"><img src="gaya-a.jpg" width="640" height="800" loading="lazy" alt="Judul dengan stabilo hijau di atas foto panggung"><img src="gaya-b.jpg" width="640" height="800" loading="lazy" alt="Judul di tengah dengan latar merah muda"><img src="gaya-d.jpg" width="640" height="800" loading="lazy" alt="Judul serif di atas foto dengan latar kuning"><img src="gaya-c.jpg" width="640" height="800" loading="lazy" alt="Judul tebal di atas foto dengan latar biru"><img src="gaya-e.jpg" width="640" height="800" loading="lazy" alt="Slide peringkat nomor satu dengan foto panggung"></div></section>
 <section class="dk"><div class="w"><h2>Editor lengkap, bukan cuma tempel teks</h2><p class="lead">Geser, ubah ukuran, dan atur tiap elemen langsung di slide.</p><div class="shotw"><img class="shot" src="editor.jpg" width="1360" height="820" loading="lazy" alt="Editor Bedaunik Carousel Creator dengan slide kosakata Jepang, daftar slide di bawah, dan panel pengaturan di kanan"></div>
-<ul class="ft"><li><h3>Foto dan video</h3><p>Masukkan video ke dalam slide, lalu ekspor sebagai MP4 yang ada suaranya.</p></li><li><h3>63 font, termasuk Jepang</h3><p>Semuanya sudah ada di dalam aplikasi. Font milikmu sendiri juga bisa diunggah.</p></li><li><h3>Draft tulisan</h3><p>Simpan artikel per proyek, lalu ubah jadi carousel dari tempat yang sama.</p></li><li><h3>Brand kit</h3><p>Simpan nama akun, logo, font, dan warna. Cocok kalau kamu mengurus lebih dari satu akun.</p></li><li><h3>Ekspor sesuai kebutuhan</h3><p>PNG, JPG, MP4, PDF, atau semua slide sekaligus dalam satu ZIP.</p></li><li><h3>Jalan tanpa internet</h3><p>Proyek dan fotomu tersimpan di perangkatmu, tidak diunggah ke server.</p></li></ul></div></section>
+<ul class="ft"><li><h3>Foto dan video</h3><p>Masukkan video ke dalam slide, lalu ekspor sebagai MP4 yang ada suaranya.</p></li><li><h3>88 font dan 38 pasangan</h3><p>Pilih kombinasi judul dan isi yang sudah serasi, termasuk font Jepang. Font milikmu sendiri juga bisa diunggah.</p></li><li><h3>Draft tulisan</h3><p>Simpan artikel per proyek, lalu ubah jadi carousel dari tempat yang sama.</p></li><li><h3>Brand kit</h3><p>Simpan nama akun, logo, font, dan warna. Cocok kalau kamu mengurus lebih dari satu akun.</p></li><li><h3>Ekspor sesuai kebutuhan</h3><p>PNG, JPG, MP4, PDF, atau semua slide sekaligus dalam satu ZIP.</p></li><li><h3>Jalan tanpa internet</h3><p>Proyek dan fotomu tersimpan di perangkatmu, tidak diunggah ke server.</p></li></ul></div></section>
 <section id="cerita"><div class="w st"><h2>Awalnya cuma untuk kami</h2><div><p>Beda Unik adalah media jejepangan yang dulu hadir lewat web dan YouTube, lalu lama berhenti. Dari obrolan iseng bareng Elgar dan Fany, muncul ide untuk menghidupkannya lagi di Instagram.</p><p>Yang paling makan waktu ternyata layout, karena setiap postingan harus didesain satu per satu. Jadi kami membuat tool sendiri, dan sekarang merilisnya untuk umum.</p><p><a href="https://www.instagram.com/beda.unik/">Lihat @beda.unik di Instagram</a></p></div></div></section>
 <section class="un" id="unduh"><div class="w"><h2>Unduh gratis</h2><p class="lead">Untuk pemakaian rutin, pasang aplikasinya supaya hasil kerjamu tidak bergantung pada browser.</p><table><tbody>
 <tr data-o="win"><td>Windows</td><td>Windows 10 dan 11</td><td><a href="UNDUH/Bedaunik-Carousel-Creator-Windows.exe" aria-label="Unduh untuk Windows">Unduh .exe</a></td></tr>
