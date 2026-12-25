@@ -1,17 +1,13 @@
-Versi 1.2.1: tombol **+** di baris slide langsung menambah slide baru.
+Yang baru:
 
-Yang baru sejak 1.2.0:
+- 86 template baru (total 126), dengan dua kategori baru: **Microblog** untuk tulisan panjang, dan **Bedaunik** dengan 16 gaya tepi yang rapi
+- 66 layout baru (total 129), seperti buku catatan, utas, koran, struk, kamus, bingo, kartu harga, dan pilihan ganda
+- 7 tema baru (total 27) dan 8 hiasan baru (total 26), seperti konfeti, tenda toko, dan gelombang suara
+- Tekstur baru: buku tulis, amplop, papan tulis, dan 16 hiasan tepi
+- Stabilo untuk menandai kata penting, dan garis halaman di tab **Atur**
+- Galeri template memuat gambar sambil digulir, jadi tetap ringan
 
-- 12 template baru, seperti resep, menu, properti, ringkasan materi, portofolio, dan komik pendek (total 40)
-- 17 layout baru, seperti balon chat, panel komik, potongan tiket, kalender, garis waktu, dan polling (total 63)
-- 18 hiasan: stiker, balon kata, selotip, halftone, garis cepat, dan lainnya
-- 5 tema warna baru (total 20), dan 11 tema lama diberi kombinasi warna yang lebih serasi
-- Teks kecil di layout dibesarkan supaya nyaman dibaca di HP
-- Galeri template sekarang menampilkan gambar contoh
-- Tombol **Cek versi** di tab **Atur**. Aplikasi hanya memakai internet saat tombol itu ditekan
-- Nama akun tidak lagi terisi otomatis. Tulis sekali di galeri template, lalu dipakai di carousel berikutnya
-
-Isi dan tema carousel lama tetap sama.
+Isi dan tema carousel lama tetap sama. Untuk memperbarui, pasang di atas versi lama tanpa menghapusnya.
 
 | Perangkat | File |
 |---|---|

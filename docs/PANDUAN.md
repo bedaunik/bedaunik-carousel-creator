@@ -37,7 +37,7 @@ Memperbarui: pasang versi baru di atas versi lama. Carousel dan tulisanmu tetap 
 
 ![Galeri template](gambar/template.jpg)
 
-**Dari template.** Tekan **Template**, pilih kategori, lalu klik salah satu. **Gaya awal** menentukan warnanya: terang, gelap, warna asli template, atau brand kit kamu.
+**Dari template.** Tekan **Template**, pilih kategori, lalu klik salah satu. **Gaya awal** menentukan warnanya: terang, gelap, warna asli template, atau brand kit kamu. Template bergaya khusus, seperti Microblog dan Bedaunik, selalu memakai warnanya sendiri kecuali kamu memilih brand kit.
 
 **Dari naskah.** Tekan **Naskah** dan tempel tulisanmu.
 
