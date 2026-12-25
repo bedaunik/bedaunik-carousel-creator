@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['app/**', 'tools/build-web.mjs', 'package*.json', 'docs/gambar/editor.jpg', '.github/workflows/pages.yml']
+    paths: ['app/**', 'situs/**', 'tools/build-web.mjs', 'package*.json', 'docs/gambar/editor.jpg', '.github/workflows/pages.yml']
 permissions:
   contents: read
   pages: write

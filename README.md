@@ -6,7 +6,7 @@ Pembuat carousel untuk Instagram dan media sosial lain. Jalan offline di Windows
 
 ## Coba di browser
 
-https://creator.bedaunik.com (Chrome atau Edge). Carousel tersimpan di browser itu saja.
+https://creator.bedaunik.com/demo (Chrome atau Edge). Carousel tersimpan di browser itu saja.
 
 ## Unduh
 

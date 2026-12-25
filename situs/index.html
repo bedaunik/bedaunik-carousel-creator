@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Bedaunik Carousel Creator: tempel naskah, jadi carousel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--KEPALA-->
+<style>
+@font-face{font-family:Dela;src:url(DELA) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:500;src:url(ZEN500) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:700;src:url(ZEN700) format("woff2");font-display:swap}
+:root{--o:#ff4f1f;--k:#18181a;--k2:#242427;--s:#5b5b60;--g:#e3e3e6}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 1.0625rem/1.6 Zen,sans-serif;color:var(--k);background:#fff}
+a{color:inherit;text-underline-offset:.2em}img{max-width:100%;height:auto;display:block}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(20px,4vw,40px)}
+h1,h2{font-family:Dela,Zen,sans-serif;font-weight:400;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.6vw,5.1rem)}h2{font-size:clamp(1.8rem,3.9vw,2.9rem)}h3{font-size:1.25rem;line-height:1.35}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px;border-radius:6px}.dk :focus-visible{outline-color:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:14px;font-weight:700;text-decoration:none;border:0;font-size:1.0625rem;font-family:inherit;cursor:pointer;background:var(--k);color:#fff}
+.b:hover{background:#000}.b.l{background:none;box-shadow:inset 0 0 0 2px var(--k);color:var(--k)}.b.l:hover{background:#0001}
+.b.o{background:var(--o);color:var(--k)}.b.o:hover{background:#ff6a40}
+/* atas */
+.hero{background:var(--o);padding-bottom:clamp(48px,7vw,88px)}
+nav{display:flex;align-items:center;gap:26px;padding-block:18px;font-weight:700}nav .lg{display:flex;gap:10px;align-items:center;text-decoration:none;margin-right:auto;line-height:1.2}
+nav svg{width:34px;flex:none}nav a:not(.lg){text-decoration:none;padding:10px 0}nav a:not(.lg):hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:1.55fr 1fr;gap:32px 56px;align-items:end;padding-block:clamp(32px,6vw,72px) clamp(36px,5vw,60px)}
+.top p{font-size:1.2rem;max-width:32em}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+/* coba */
+.coba{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:var(--k);color:#fff;border-radius:26px;overflow:hidden}
+.nk{padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--k2)}.nk label{font-weight:700}
+textarea{flex:1;min-height:330px;width:100%;resize:vertical;border:0;border-radius:14px;background:var(--k);color:#fff;font:500 1rem/1.6 Zen,sans-serif;padding:18px}
+.nk .b{width:100%}.hs{padding:26px 0 26px 26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.hs b{font-weight:700}#rw{display:flex;gap:16px;overflow-x:auto;padding:4px 26px 14px 0;scroll-snap-type:x proximity;flex:1;align-items:center;scrollbar-color:#555 transparent}
+.sl{flex:none;width:clamp(232px,23vw,292px);aspect-ratio:4/5;background:#fff;color:var(--k);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden;scroll-snap-align:start;font-size:.95rem;line-height:1.45;overflow-wrap:anywhere}
+.sl strong{font-size:1.36rem;line-height:1.24}.sl.c strong{font-size:1.72rem;line-height:1.16}.sl i{font:400 3.3rem/1 Dela;color:var(--o);font-style:normal}.sl span{color:var(--s);white-space:pre-line}
+.sl ul{padding-left:1.1em;color:var(--s)}.sl li::marker{color:var(--o)}.sl em{align-self:flex-start;background:var(--o);font-style:normal;font-weight:700;border-radius:99px;padding:5px 14px;font-size:.85rem}
+.sl.e{text-align:center;align-items:center}.sl.e em{align-self:center}.hs small{color:#b9b9be;font-size:.92rem;padding-right:26px}
+/* isi */
+section{padding-block:clamp(64px,9vw,120px)}.lead{max-width:36em;margin-top:18px;font-size:1.15rem;color:var(--s)}
+.gy{display:flex;gap:18px;overflow-x:auto;margin-top:40px;padding:6px max(20px,calc((100vw - 1200px)/2 + 40px)) 20px;scrollbar-width:thin}.gy img{width:clamp(210px,19.5vw,250px);flex:none;border-radius:12px;box-shadow:0 0 0 1px #0001}
+.dk{background:var(--k);color:#fff}.dk .lead{color:#b9b9be}
+.shot{margin-top:44px;border-radius:14px;box-shadow:0 0 0 1px #3a3a3e;width:100%}
+.ft{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px;margin-top:52px;padding:0;list-style:none}.ft p{margin-top:8px;color:#b9b9be}
+.st{display:grid;grid-template-columns:1fr 1.35fr;gap:28px 64px}.st p+p{margin-top:18px}.st div{font-size:1.15rem}
+.un{background:#f4f4f5}table{width:100%;border-collapse:collapse;margin-top:36px}td{padding:16px 0;border-top:1px solid #d6d6da;vertical-align:middle}tr:last-child td{border-bottom:1px solid #d6d6da}td:first-child{font-weight:700;padding-right:16px}td:nth-child(2){color:var(--s);padding-right:16px}td:last-child{text-align:right}
+td a{font-weight:700;display:inline-block;padding:8px 0}tr.me td{background:#fff}tr.me td:first-child{padding-left:18px}tr.me td:last-child{padding-right:18px}tr.me td a{background:var(--o);padding:9px 20px;border-radius:12px;text-decoration:none}
+details{border-top:1px solid var(--g);padding:20px 0}details:last-child{border-bottom:1px solid var(--g)}summary{font-weight:700;font-size:1.15rem;cursor:pointer}details p{margin-top:10px;color:var(--s);max-width:42em}
+.ak{background:var(--o)}.ak .w{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}.ak h2{max-width:14em}
+footer{background:var(--k);color:#b9b9be;padding-block:36px}footer .w{display:flex;flex-wrap:wrap;gap:12px 28px}footer span{margin-right:auto}footer a{padding:4px 0}
+@media(max-width:860px){.top,.coba,.st{grid-template-columns:minmax(0,1fr)}.ft{grid-template-columns:1fr;gap:26px}nav a.hp{display:none}nav{gap:18px}.nk,.hs{padding:18px}.hs{padding-right:0}textarea{min-height:230px;font-size:16px}
+ .shotw{overflow-x:auto;margin-inline:calc(-1*clamp(20px,4vw,40px));padding-inline:clamp(20px,4vw,40px)}.shot{width:760px;max-width:none}td:nth-child(2){display:none}.cta .b{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="hero"><header class="w">
+ <nav aria-label="Utama"><a class="lg" href="./"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="10" y="3" width="15" height="19" rx="3.5" fill="none" stroke="#18181a" stroke-width="2"/><rect x="3" y="6" width="15" height="19" rx="3.5" fill="#18181a"/><path d="M8 15.500h5m-2.500-2.500 2.500 2.500-2.500 2.500" stroke="#ff4f1f" stroke-width="1.800" fill="none"/></svg>Bedaunik Carousel Creator</a><a class="hp" href="#fitur">Fitur</a><a class="hp" href="#cerita">Cerita</a><a href="#unduh">Unduh</a></nav>
+ <div class="top"><h1>Tempel naskahnya, jadi carousel.</h1><div><p>Editor carousel gratis untuk Instagram dan media sosial lain. Tanpa akun, bisa offline, dan datamu tetap di perangkatmu.</p><div class="cta"><a class="b" href="demo/">Coba di browser</a><a class="b l" href="#unduh">Unduh aplikasi</a></div></div></div>
+</header>
+<div class="w"><div class="coba dk"><div class="nk"><label for="nk">Naskahmu</label><textarea id="nk" spellcheck="false">Bekal nonton idol pertamamu
+Biar pulangnya cuma bawa senyum
+
+1. Hafalkan satu chant
+Satu saja cukup. Sisanya ikuti barisan depan.
+
+Yang perlu dibawa
+- Lightstick
+- Air minum
+- Uang pas untuk cheki
+
+"Datang sendiri, pulang punya teman."
+
+Siapa yang mau kamu ajak?
+Kirim ke dia sekarang
+Simpan dulu</textarea><button class="b o" id="go">Lanjutkan di demo</button></div>
+<div class="hs"><b id="n" role="status"></b><div id="rw" tabindex="0" aria-label="Pratinjau slide"></div><small>Baris kosong memisahkan slide. Ini pratinjau sederhana, layout lengkapnya ada di demo.</small></div></div></div></div>
+<main>
+<section id="fitur"><div class="w"><h2>Isi yang sama, gaya yang beda</h2><p class="lead">Mulai dari 28 template dan 46 layout. Tema, font, dan susunannya bisa diganti kapan saja tanpa mengetik ulang.</p></div>
+<div class="gy" tabindex="0" aria-label="Contoh gaya"><img src="gaya-a.jpg" width="640" height="800" loading="lazy" alt="Judul dengan stabilo hijau di atas foto panggung"><img src="gaya-b.jpg" width="640" height="800" loading="lazy" alt="Judul di tengah dengan latar merah muda"><img src="gaya-d.jpg" width="640" height="800" loading="lazy" alt="Judul serif di atas foto dengan latar kuning"><img src="gaya-c.jpg" width="640" height="800" loading="lazy" alt="Judul tebal di atas foto dengan latar biru"><img src="gaya-e.jpg" width="640" height="800" loading="lazy" alt="Slide peringkat nomor satu dengan foto panggung"></div></section>
+<section class="dk"><div class="w"><h2>Editor lengkap, bukan cuma tempel teks</h2><p class="lead">Geser, ubah ukuran, dan atur tiap elemen langsung di slide.</p><div class="shotw"><img class="shot" src="editor.jpg" width="1360" height="820" loading="lazy" alt="Editor Bedaunik Carousel Creator dengan slide kosakata Jepang, daftar slide di bawah, dan panel pengaturan di kanan"></div>
+<ul class="ft"><li><h3>Foto dan video</h3><p>Masukkan video ke dalam slide, lalu ekspor sebagai MP4 yang ada suaranya.</p></li><li><h3>63 font, termasuk Jepang</h3><p>Semuanya sudah ada di dalam aplikasi. Font milikmu sendiri juga bisa diunggah.</p></li><li><h3>Draft tulisan</h3><p>Simpan artikel per proyek, lalu ubah jadi carousel dari tempat yang sama.</p></li><li><h3>Brand kit</h3><p>Simpan nama akun, logo, font, dan warna. Cocok kalau kamu mengurus lebih dari satu akun.</p></li><li><h3>Ekspor sesuai kebutuhan</h3><p>PNG, JPG, MP4, PDF, atau semua slide sekaligus dalam satu ZIP.</p></li><li><h3>Jalan tanpa internet</h3><p>Proyek dan fotomu tersimpan di perangkatmu, tidak diunggah ke server.</p></li></ul></div></section>
+<section id="cerita"><div class="w st"><h2>Awalnya cuma untuk kami</h2><div><p>Beda Unik adalah media jejepangan yang dulu hadir lewat web dan YouTube, lalu lama berhenti. Dari obrolan iseng bareng Elgar dan Fany, muncul ide untuk menghidupkannya lagi di Instagram.</p><p>Yang paling makan waktu ternyata layout, karena setiap postingan harus didesain satu per satu. Jadi kami membuat tool sendiri, dan sekarang merilisnya untuk umum.</p><p><a href="https://www.instagram.com/beda.unik/">Lihat @beda.unik di Instagram</a></p></div></div></section>
+<section class="un" id="unduh"><div class="w"><h2>Unduh gratis</h2><p class="lead">Untuk pemakaian rutin, pasang aplikasinya supaya hasil kerjamu tidak bergantung pada browser.</p><table><tbody>
+<tr data-o="win"><td>Windows</td><td>Windows 10 dan 11</td><td><a href="UNDUH/Bedaunik-Carousel-Creator-Windows.exe" aria-label="Unduh untuk Windows">Unduh .exe</a></td></tr>
+<tr data-o="mac"><td>Mac chip M</td><td>Apple Silicon, M1 ke atas</td><td><a href="UNDUH/Bedaunik-Carousel-Creator-Mac-arm64.dmg" aria-label="Unduh untuk Mac chip M">Unduh .dmg</a></td></tr>
+<tr><td>Mac Intel</td><td>Mac dengan prosesor Intel</td><td><a href="UNDUH/Bedaunik-Carousel-Creator-Mac-x64.dmg" aria-label="Unduh untuk Mac Intel">Unduh .dmg</a></td></tr>
+<tr data-o="and"><td>Android</td><td>Android 10 ke atas</td><td><a href="UNDUH/Bedaunik-Carousel-Creator-Android.apk" aria-label="Unduh untuk Android">Unduh .apk</a></td></tr>
+<tr data-o="lin"><td>Linux</td><td>Ubuntu, Debian, Mint</td><td><a href="UNDUH/Bedaunik-Carousel-Creator-Linux.deb" aria-label="Unduh untuk Ubuntu, Debian, dan Mint">Unduh .deb</a></td></tr>
+<tr><td>Linux lainnya</td><td>AppImage</td><td><a href="UNDUH/Bedaunik-Carousel-Creator-Linux.AppImage" aria-label="Unduh AppImage untuk Linux lainnya">Unduh .AppImage</a></td></tr></tbody></table></div></section>
+<section><div class="w st"><h2>Sebelum memasang</h2><div>
+<details open><summary>Kenapa muncul peringatan saat dibuka?</summary><p>Aplikasinya belum memakai sertifikat berbayar, jadi Windows, Mac, atau Android bisa menampilkan peringatan di awal. <a href="REPO/blob/main/docs/PANDUAN.md#1-memasang">Cara memasangnya ada di panduan</a>.</p></details>
+<details><summary>Beneran gratis?</summary><p>Ya. Tidak ada akun dan tidak ada pembayaran.</p></details>
+<details><summary>Apa bedanya demo dan aplikasi?</summary><p>Fiturnya hampir sama. Di demo, carousel hanya tersimpan di browser yang kamu pakai dan bisa hilang kalau data browser dihapus. Pakai Chrome atau Edge untuk hasil terbaik.</p></details>
+<details><summary>Ada untuk iPhone?</summary><p>Belum ada aplikasi iPhone.</p></details></div></div></section>
+<section class="ak"><div class="w"><h2>Punya naskah yang belum jadi postingan?</h2><a class="b" href="demo/">Coba di browser</a></div></section>
+</main>
+<footer><div class="w"><span>Bedaunik Carousel Creator</span><a href="REPO/blob/main/docs/PANDUAN.md">Panduan</a><a href="REPO">GitHub</a><a href="REPO/issues">Lapor masalah</a><a href="https://www.instagram.com/beda.unik/">Instagram</a></div></footer>
+<script>
+/*PARSE*/
+const $=q=>document.querySelector(q),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},li=/^(?:[-•]|\d+[.)])\s+/,polos=t=>String(t).replace(/\*+/g,'');
+function gambar(){const b=parseNaskah($('#nk').value);$('#n').textContent=b.length?b.length+' slide':'Tulis sesuatu di kolom naskah';
+ $('#rw').replaceChildren(...b.map(({lay,c},i)=>{const s=el('div',null,'sl'+(i==0?' c':lay=='e1'?' e':''));if(c.num)s.append(el('i',c.num));if(c.head)s.append(el('strong',polos(c.head)));if(c.sub)s.append(el('span',polos(c.sub)));
+  for(let k=1;c['a'+k];k++)s.append(el('span',c['a'+k]+': '+c['b'+k]));
+  if(c.body){const L=c.body.split('\n');if(lay=='d1'){const u=el('ul');L.forEach(x=>u.append(el('li',polos(x.replace(li,'')))));s.append(u)}else s.append(el('span',polos(c.body)))}if(c.label)s.append(el('em',c.label));return s}))}
+$('#nk').addEventListener('input',gambar);gambar();
+$('#go').onclick=()=>{try{localStorage.bccNaskah=$('#nk').value}catch(e){}location.href='demo/'};
+const ua=navigator.userAgent,o=/Android/.test(ua)?'and':/iPhone|iPad/.test(ua)?'':/Win/.test(ua)?'win':/Mac/.test(ua)&&navigator.maxTouchPoints<2?'mac':/Linux/.test(ua)?'lin':'';if(o)$(`[data-o=${o}]`).classList.add('me');
+</script></body></html>

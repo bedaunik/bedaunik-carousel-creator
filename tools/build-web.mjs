@@ -1,8 +1,8 @@
-// Versi web (creator.bedaunik.com): font dan pustaka jadi file terpisah, diunduh saat dipakai. Hasil: www-web/
+// Situs creator.bedaunik.com. Hasil: www-web/ (halaman depan dari situs/) dan www-web/demo/ (aplikasi, font dan pustaka diunduh saat dipakai)
 import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import {createHash} from 'node:crypto';
-const URL_='https://creator.bedaunik.com/',REPO='https://github.com/bedaunik/bedaunik-carousel-creator';
-const root=path.resolve(import.meta.dirname,'..'),P=(...a)=>path.join(root,...a),R=f=>fs.readFileSync(P(f),'utf8'),out=P('www-web');
-fs.rmSync(out,{recursive:true,force:true});for(const d of['font','lib'])fs.mkdirSync(path.join(out,d),{recursive:true});
+const SITUS='https://creator.bedaunik.com/',URL_=SITUS+'demo/',REPO='https://github.com/bedaunik/bedaunik-carousel-creator';
+const root=path.resolve(import.meta.dirname,'..'),P=(...a)=>path.join(root,...a),R=f=>fs.readFileSync(P(f),'utf8'),web=P('www-web'),out=path.join(web,'demo');
+fs.rmSync(web,{recursive:true,force:true});for(const d of['font','lib'])fs.mkdirSync(path.join(out,d),{recursive:true});
 const ctx={};vm.createContext(ctx);vm.runInContext(R('app/data.js')+';globalThis.F=FONTS',ctx);
 const pack={};
 const add=(n,w,sub,k)=>{const s=n.toLowerCase().replace(/ /g,'-'),ver=JSON.parse(R(`node_modules/@fontsource/${s}/package.json`)).version,to=`font/${s}-${sub}-${w}-${ver}.woff2`;
@@ -13,17 +13,18 @@ const js=R('app/app.js');
 for(const[re,src]of[[/lib\/mediabunny-[\d.]+\.js/,'mediabunny/dist/bundles/mediabunny.min.cjs'],[/lib\/aac-encoder\.js/,'@mediabunny/aac-encoder/dist/bundles/mediabunny-aac-encoder.min.js'],[/lib\/heic-to-[\d.]+\.js/,'heic-to/dist/csp/heic-to.min.js']]){const m=js.match(re);if(!m)throw Error('jalur pustaka berubah: '+re);fs.copyFileSync(P('node_modules',src),path.join(out,m[0]))}
 const files=['app.css','data.js','engine.js','app.js'],v=createHash('sha256').update(files.map(f=>R('app/'+f)).join('')+R('app/index.html')+R('tools/build-web.mjs')).digest('hex').slice(0,10);
 for(const f of files)fs.copyFileSync(P('app',f),path.join(out,f));
-fs.copyFileSync(P('desktop/build/icon.png'),path.join(out,'icon.png'));fs.copyFileSync(P('docs/gambar/editor.jpg'),path.join(out,'og.jpg'));
+fs.copyFileSync(P('desktop/build/icon.png'),path.join(out,'icon.png'));fs.copyFileSync(P('docs/gambar/editor.jpg'),path.join(web,'og.jpg'));
 const D='Buat carousel lebih cepat: tempel naskah, langsung jadi slide. Gratis, tanpa akun, dan datamu tetap di perangkatmu.';
 let h=R('app/index.html').replace(/<link rel="(preconnect|stylesheet)" href="https:\/\/fonts[^>]*>\n/g,'').replace(/<meta name="claude:search"[^>]*>\n/,'');
 const tag='<script src="data.js"></script><script src="engine.js"></script><script src="app.js"></script>';if(!h.includes(tag))throw Error('susunan <script> berubah');
 h=h.replace('<link rel="stylesheet" href="app.css">',`<link rel="stylesheet" href="app.css?${v}">
 <meta name="description" content="${D}"><link rel="canonical" href="${URL_}"><meta name="theme-color" content="#18181a">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
-<meta property="og:type" content="website"><meta property="og:url" content="${URL_}"><meta property="og:title" content="Bedaunik Carousel Creator"><meta property="og:description" content="${D}"><meta property="og:image" content="${URL_}og.jpg"><meta name="twitter:card" content="summary_large_image">`)
+<meta property="og:type" content="website"><meta property="og:url" content="${URL_}"><meta property="og:title" content="Bedaunik Carousel Creator"><meta property="og:description" content="${D}"><meta property="og:image" content="${SITUS}og.jpg"><meta name="twitter:card" content="summary_large_image">`)
  .replace(tag,()=>`<script>window.WEBV='${REPO}/releases/latest';window.FPACK=${JSON.stringify(pack)}</script>
 <script src="data.js?${v}"></script><script src="engine.js?${v}"></script><script>fontCss("Zen Kaku Gothic New")</script><script src="app.js?${v}"></script>
-<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>`);
+<script>(async()=>{let t;try{t=localStorage.bccNaskah;delete localStorage.bccNaskah}catch(e){}if(!t)return;for(let i=0;i<80&&!(P&&(GAL.on||i>30));i++)await new Promise(r=>setTimeout(r,100));$('#dlg').close();await new Promise(r=>setTimeout(r,120));await saveNow();openP(startStyle(fromTpl(TPL[0],P)));naskah(t);runNaskah(1)})();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>`);
 fs.writeFileSync(path.join(out,'index.html'),h);
 fs.writeFileSync(path.join(out,'manifest.webmanifest'),JSON.stringify({name:'Bedaunik Carousel Creator',short_name:'Carousel Creator',lang:'id',start_url:'./',scope:'./',display:'standalone',background_color:'#18181a',theme_color:'#18181a',icons:[{src:'icon.png',sizes:'1024x1024',type:'image/png'}]}));
 const core=['./','app.css?'+v,'data.js?'+v,'engine.js?'+v,'app.js?'+v,'icon.png','manifest.webmanifest','lib/mediabunny-'+js.match(/lib\/mediabunny-([\d.]+)\.js/)[1]+'.js',...pack['Zen Kaku Gothic New'].filter(x=>x[1]=='l').map(x=>x[2])];
@@ -34,4 +35,10 @@ addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GE
  if(r.mode=='navigate')return e.respondWith(fetch(r).catch(()=>caches.match('./')));
  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(s=>{if(s.ok&&/\\/(font|lib)\\//.test(u.pathname)){const k=s.clone();e.waitUntil(caches.open(F).then(c=>c.put(r,k)))}return s})))});
 `);
+// halaman depan
+const pz=js.match(/function parseNaskah\(t\)\{[\s\S]*?\}\)\}\n/)[0],fz=(n,w)=>'demo/'+(pack[n].find(x=>x[0]==w&&x[1]=='l')||(()=>{throw Error('font '+n+w)})())[2],T='Bedaunik Carousel Creator';
+let d=R('situs/index.html').replace('<!--KEPALA-->',`<meta name="description" content="${D}"><link rel="canonical" href="${SITUS}"><meta name="theme-color" content="#ff4f1f"><link rel="icon" href="demo/icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="${SITUS}"><meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:image" content="${SITUS}og.jpg"><meta name="twitter:card" content="summary_large_image">`)
+ .replace('/*PARSE*/',()=>pz).replace('DELA',fz('Dela Gothic One',400)).replace('ZEN500',fz('Zen Kaku Gothic New',500)).replace('ZEN700',fz('Zen Kaku Gothic New',700)).replaceAll('UNDUH/',REPO+'/releases/latest/download/').replaceAll('REPO/',REPO+'/').replaceAll('"REPO"','"'+REPO+'"');
+fs.writeFileSync(path.join(web,'index.html'),d);for(const f of fs.readdirSync(P('situs')))if(f!='index.html')fs.copyFileSync(P('situs',f),path.join(web,f));fs.copyFileSync(P('docs/gambar/editor.jpg'),path.join(web,'editor.jpg'));
 console.log('www-web',v,Object.keys(pack).length,'font');
