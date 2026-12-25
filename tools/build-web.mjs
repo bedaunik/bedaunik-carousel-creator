@@ -37,7 +37,7 @@ addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GE
 `);
 // halaman depan
 const pz=js.match(/function parseNaskah\(t\)\{[\s\S]*?\}\)\}\n/)[0],fz=(n,w)=>'demo/'+(pack[n].find(x=>x[0]==w&&x[1]=='l')||(()=>{throw Error('font '+n+w)})())[2],T='Bedaunik Carousel Creator';
-let d=R('situs/index.html').replace('<!--KEPALA-->',`<meta name="description" content="${D}"><link rel="canonical" href="${SITUS}"><meta name="theme-color" content="#ff4f1f"><link rel="icon" href="demo/icon.png">
+let d=R('situs/index.html').replace('<!--KEPALA-->',`<meta name="description" content="${D}"><link rel="canonical" href="${SITUS}"><meta name="theme-color" content="#b9563a"><link rel="icon" href="demo/icon.png">
 <meta property="og:type" content="website"><meta property="og:url" content="${SITUS}"><meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:image" content="${SITUS}og.jpg"><meta name="twitter:card" content="summary_large_image">`)
  .replace('/*PARSE*/',()=>pz).replace('DELA',fz('Dela Gothic One',400)).replace('ZEN500',fz('Zen Kaku Gothic New',500)).replace('ZEN700',fz('Zen Kaku Gothic New',700)).replaceAll('UNDUH/',REPO+'/releases/latest/download/').replaceAll('REPO/',REPO+'/').replaceAll('"REPO"','"'+REPO+'"');
 fs.writeFileSync(path.join(web,'index.html'),d);for(const f of fs.readdirSync(P('situs')))if(f!='index.html')fs.copyFileSync(P('situs',f),path.join(web,f));fs.copyFileSync(P('docs/gambar/editor.jpg'),path.join(web,'editor.jpg'));
