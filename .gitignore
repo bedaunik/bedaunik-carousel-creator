@@ -1,5 +1,6 @@
 node_modules/
 www/
+www-web/
 desktop/dist/
 desktop/www/
 android/.gradle/

@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Pembuat carousel offline untuk Windows, Mac, Linux, dan Android",
   "scripts": {
-    "build": "node tools/build.mjs"
+    "build": "node tools/build.mjs",
+    "build:web": "node tools/build-web.mjs"
   },
   "engines": {
     "node": ">=22"

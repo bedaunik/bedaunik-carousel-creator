@@ -17,7 +17,10 @@ const col=(pal,v)=>v&&v[0]=='#'?v:pal[v]||pal.text;
 const fontState={};
 const unb64=t=>{const b=atob(t.trim()),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
 // versi offline: font tertanam di halaman sebagai <script class="fp" data-n data-w data-s>
-const packFont=name=>{const l=[...document.querySelectorAll('script.fp')].filter(t=>t.dataset.n==name);return l.length&&Promise.all(l.map(async t=>{const f=new FontFace(name,unb64(t.textContent),{weight:t.dataset.w,unicodeRange:t.dataset.s=='jp'?'U+2100-2121,U+2123-2190,U+2192,U+2194-2211,U+2213-2214,U+2216-27BF,U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF':'U+0000-024F,U+02BB-02DC,U+2000-20CF,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'});document.fonts.add(await f.load())}))};
+// versi web: window.FPACK={nama:[[tebal,'l'|'jp',url]]}, diunduh saat dipakai
+const RNG={jp:'U+2100-2121,U+2123-2190,U+2192,U+2194-2211,U+2213-2214,U+2216-27BF,U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF',l:'U+0000-024F,U+02BB-02DC,U+2000-20CF,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'};
+const packFont=name=>{const u=window.FPACK?.[name];if(u){for(const[w,k,url]of u)document.fonts.add(new FontFace(name,`url(${url})`,{weight:w,unicodeRange:RNG[k]}));return Promise.resolve()}
+ const l=[...document.querySelectorAll('script.fp')].filter(t=>t.dataset.n==name);return l.length&&Promise.all(l.map(async t=>{const f=new FontFace(name,unb64(t.textContent),{weight:t.dataset.w,unicodeRange:RNG[t.dataset.s]||RNG.l});document.fonts.add(await f.load())}))};
 const customFonts={}; // nama -> 1
 function fontCss(name){
  if(customFonts[name]||fontState['css:'+name])return fontState['css:'+name]||Promise.resolve();
