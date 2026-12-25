@@ -60,6 +60,8 @@ Satu carousel paling banyak 20 slide.
 - **Menulis:** klik dua kali teksnya.
 - **Memindah dan mengubah ukuran:** klik elemen, lalu seret atau tarik sudutnya. Titik merah untuk memutar.
 - **Mengganti susunan:** tab **Layout**. Teks dan foto ikut pindah.
+- **Menambah hiasan:** tombol **Hiasan** (ikon bintang) berisi stiker, balon kata, selotip, halftone, dan bentuk lain.
+- **Kalender:** pilih layout **Kalender**, klik kalendernya, lalu ganti bulan dan tanggal di tab **Edit**.
 - **Mengurutkan slide:** seret gambar kecil di bawah. Di HP, tahan sebentar dulu.
 - **Memilih banyak:** tahan **Shift** sambil klik, atau seret kotak dari area kosong. Di HP, pakai **Pilih banyak**. Setelah itu bisa diratakan atau dijadikan grup.
 - **Mengunci:** tombol **Kunci**, atau ikon gembok di daftar **Lapisan** pada tab **Edit**.
@@ -76,6 +78,8 @@ Di dalam teks:
 
 - Tab **Gaya** berisi tema, font, gradasi, tekstur, dan warna sendiri. Pilih **Slide ini saja** kalau hanya mau mengubah satu slide.
 - Font sendiri: **Pilih font**, lalu **Unggah font** (TTF, OTF, WOFF).
+- Nama akun ditulis di galeri template atau di tab **Atur**, dan otomatis dipakai di carousel berikutnya.
+- **Memperbarui aplikasi:** buka tab **Atur**, tekan **Cek versi**, lalu pasang di atas versi lama tanpa menghapusnya. Cadangkan dulu lewat **Cadangkan semua**.
 - Tab **Atur** berisi ukuran slide (4:5, 3:4, 1:1, 9:16), nama akun, logo, nomor halaman, dan panah geser.
 - **Brand kit** menyimpan nama akun, logo, font, dan warna. Buat satu untuk tiap akun, lalu pilih saat membuat carousel baru.
 - **Simpan carousel ini jadi template** membuat template milikmu sendiri.
@@ -97,7 +101,7 @@ Di dalam teks:
 Tempat menyimpan draft artikel. Setiap tulisan punya status (Ide, Draft, Siap, Terbit) dan nama proyek, dan tersimpan otomatis.
 
 - **Jadikan carousel** memecah tulisan jadi slide. Hasilnya selalu carousel baru.
-- **Salin** membawa isi beserta formatnya ke Blogger atau Google Docs.
+- **Salin** membawa isi beserta formatnya ke tempat lain.
 - `##` di awal baris untuk judul bagian, dan `>` untuk kutipan.
 
 ## 7. Ekspor

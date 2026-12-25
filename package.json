@@ -1,6 +1,6 @@
 {
   "name": "bedaunik-carousel-creator",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Pembuat carousel offline untuk Windows, Mac, Linux, dan Android",

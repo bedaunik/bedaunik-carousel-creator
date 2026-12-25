@@ -11,8 +11,8 @@ for(const[n,g,ws]of ctx.F)for(const w of ws){add(n,w,'latin','l');if(g=='Jepang'
 if(!pack['Zen Kaku Gothic New'].some(x=>x[0]=='700'))add('Zen Kaku Gothic New',700,'latin','l');
 const js=R('app/app.js');
 for(const[re,src]of[[/lib\/mediabunny-[\d.]+\.js/,'mediabunny/dist/bundles/mediabunny.min.cjs'],[/lib\/aac-encoder\.js/,'@mediabunny/aac-encoder/dist/bundles/mediabunny-aac-encoder.min.js'],[/lib\/heic-to-[\d.]+\.js/,'heic-to/dist/csp/heic-to.min.js']]){const m=js.match(re);if(!m)throw Error('jalur pustaka berubah: '+re);fs.copyFileSync(P('node_modules',src),path.join(out,m[0]))}
-const files=['app.css','data.js','engine.js','app.js'],v=createHash('sha256').update(files.map(f=>R('app/'+f)).join('')+R('app/index.html')+R('tools/build-web.mjs')).digest('hex').slice(0,10);
-for(const f of files)fs.copyFileSync(P('app',f),path.join(out,f));
+const files=['app.css','data.js','engine.js','app.js'],v=createHash('sha256').update(files.map(f=>R('app/'+f)).join('')+R('app/index.html')+R('tools/build-web.mjs')+R('package.json')).digest('hex').slice(0,10);
+for(const f of files)fs.writeFileSync(path.join(out,f),R('app/'+f).replace('__VERSI__',JSON.parse(R('package.json')).version));
 fs.copyFileSync(P('desktop/build/icon.png'),path.join(out,'icon.png'));fs.copyFileSync(P('docs/gambar/editor.jpg'),path.join(web,'og.jpg'));
 const D='Buat carousel lebih cepat: tempel naskah, langsung jadi slide. Gratis, tanpa akun, dan datamu tetap di perangkatmu.';
 let h=R('app/index.html').replace(/<link rel="(preconnect|stylesheet)" href="https:\/\/fonts[^>]*>\n/g,'').replace(/<meta name="claude:search"[^>]*>\n/,'');

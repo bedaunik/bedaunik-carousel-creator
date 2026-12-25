@@ -1,9 +1,15 @@
 Yang baru:
 
-- Warna aplikasi dan ikon sekarang merah Bedaunik, sama di mode gelap dan terang
-- Tambahan 25 font (total 88) dan 24 pasangan font judul dan isi, dikelompokkan jadi Modern, Tegas, Elegan, Hangat, dan Rapi
+- 12 template baru, seperti resep, menu, properti, ringkasan materi, portofolio, dan komik pendek (total 40)
+- 17 layout baru, seperti balon chat, panel komik, potongan tiket, kalender, garis waktu, dan polling (total 63)
+- 18 hiasan: stiker, balon kata, selotip, halftone, garis cepat, dan lainnya
+- 5 tema warna baru (total 20), dan 11 tema lama diberi kombinasi warna yang lebih serasi
+- Teks kecil di layout dibesarkan supaya nyaman dibaca di HP
+- Galeri template sekarang menampilkan gambar contoh
+- Tombol **Cek versi** di tab **Atur**. Aplikasi hanya memakai internet saat tombol itu ditekan
+- Nama akun tidak lagi terisi otomatis. Tulis sekali di galeri template, lalu dipakai di carousel berikutnya
 
-Carousel lama tetap memakai warna dan font yang sudah dipilih.
+Isi dan tema carousel lama tetap sama.
 
 | Perangkat | File |
 |---|---|

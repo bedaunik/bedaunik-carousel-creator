@@ -9,6 +9,6 @@ const libs=[['lib-mb','mediabunny/dist/bundles/mediabunny.min.cjs'],['lib-aac','
 const js=f=>'<script>\n'+R('app/'+f).replaceAll('</script','<\\/script')+'\n</script>',tag='<script src="data.js"></script><script src="engine.js"></script><script src="app.js"></script>';
 let h=R('app/index.html').replace(/<link rel="(preconnect|stylesheet)" href="https:\/\/fonts[^>]*>\n/g,'').replace('<link rel="stylesheet" href="app.css">',()=>'<style>'+R('app/app.css')+'</style>');
 if(!h.includes(tag))throw Error('susunan <script> di app/index.html berubah');
-h=h.replace(tag,()=>[...pack,...libs,js('data.js'),js('engine.js'),'<script>fontCss("Zen Kaku Gothic New")</script>',js('app.js')].join('\n')).replace('<title>','<!-- Memuat Mediabunny (MPL-2.0), heic-to/libheif (LGPL-3.0), dan font Google Fonts (OFL/Apache). Lihat THIRD_PARTY.md -->\n<title>');
+h=h.replace(tag,()=>[...pack,...libs,js('data.js'),js('engine.js'),'<script>fontCss("Zen Kaku Gothic New")</script>',js('app.js').replace('__VERSI__',JSON.parse(R('package.json')).version)].join('\n')).replace('<title>','<!-- Memuat Mediabunny (MPL-2.0), heic-to/libheif (LGPL-3.0), dan font Google Fonts (OFL/Apache). Lihat THIRD_PARTY.md -->\n<title>');
 for(const d of['www','desktop/www','android/app/src/main/assets/www']){fs.mkdirSync(path.join(root,d),{recursive:true});fs.writeFileSync(path.join(root,d,'index.html'),h)}
 console.log('www/index.html',(h.length/1e6).toFixed(1)+' MB');
