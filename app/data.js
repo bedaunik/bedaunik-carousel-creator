@@ -3,8 +3,8 @@ const SIZES=[['4:5',1080,1350],['3:4',1080,1440],['1:1',1080,1080],['9:16',1080,
 
 // bg, text, soft, b1 (blok 1), b2 (blok 2), accent, card
 const THEMES=[
- ['Terang','#ffffff','#141414','#6b6b6b','#f1f1ef','#dcdcd8','#b9563a','#f5f5f3'],
- ['Gelap','#121212','#f7f7f5','#a5a5a0','#242424','#3a3a3a','#d4714f','#1f1f1f'],
+ ['Terang','#ffffff','#141414','#6b6b6b','#f1f1ef','#dcdcd8','#e74c3c','#f5f5f3'],
+ ['Gelap','#121212','#f7f7f5','#a5a5a0','#242424','#3a3a3a','#e74c3c','#1f1f1f'],
  ['Kobalt','#2f55e8','#ffffff','#d5deff','#2443c2','#6f8bf5','#ffe14a','#ffffff'],
  ['Mentega','#ffd84d','#1d1a0c','#6b5d1c','#f3c61f','#ffeb9c','#d9301a','#fff8dc'],
  ['Tomat','#e8432d','#fff6ef','#ffd3c6','#c93320','#ff8068','#ffe27a','#fff6ef'],

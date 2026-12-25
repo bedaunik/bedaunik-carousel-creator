@@ -1,6 +1,6 @@
 Yang baru:
 
-- Warna aplikasi dan ikon sekarang terakota
+- Warna aplikasi dan ikon sekarang merah Bedaunik, sama di mode gelap dan terang
 - Tambahan 25 font (total 88) dan 24 pasangan font judul dan isi, dikelompokkan jadi Modern, Tegas, Elegan, Hangat, dan Rapi
 
 Carousel lama tetap memakai warna dan font yang sudah dipilih.
