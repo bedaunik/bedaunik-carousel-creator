@@ -13,7 +13,7 @@ Pembuat carousel untuk Instagram dan media sosial lain. Jalan offline di Windows
 | Mac Intel | [Bedaunik-Carousel-Creator-Mac-x64.dmg](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Mac-x64.dmg) |
 | Ubuntu, Debian, Mint | [Bedaunik-Carousel-Creator-Linux.deb](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Linux.deb) |
 | Linux lainnya | [Bedaunik-Carousel-Creator-Linux.AppImage](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Linux.AppImage) |
-| Android 10 ke atas | Menyusul |
+| Android 10 ke atas | [Bedaunik-Carousel-Creator-Android.apk](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Android.apk) |
 | Tanpa pasang, lewat Chrome atau Edge | [Bedaunik-Carousel-Creator-Offline.html](https://github.com/bedaunik/bedaunik-carousel-creator/releases/latest/download/Bedaunik-Carousel-Creator-Offline.html) |
 
 Aplikasinya belum memakai sertifikat berbayar, jadi Windows, Mac, dan Android menampilkan peringatan saat pertama dibuka. [Cara memasangnya ada di panduan](docs/PANDUAN.md#1-memasang).
