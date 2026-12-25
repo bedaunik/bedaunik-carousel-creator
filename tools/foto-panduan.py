@@ -22,6 +22,9 @@ with sync_playwright() as p:
         for i in ims:o.paste(i,(x,gap));x+=i.width+gap
         return o
     g=buka(1360,820)
+    # layar mulai
+    g.evaluate("document.querySelector('#dt').textContent");g.fill('#mu-h','@kedaipagi');g.fill('#mu-l','Kedai Pagi');jeda(g);m1=ambil(g,kotak(g,"$('#dlg')"));g.click('[data-act=mu-2]');jeda(g,1500);g.click('[data-mug="2"]');jeda(g,900);m2=ambil(g,kotak(g,"$('#dlg')"));g.click('[data-act=mu-3]');jeda(g,900);m3=ambil(g,kotak(g,"$('#dlg')"));simpan(jajar([m1,m2,m3]),'p-mulai');g.evaluate("$('#dlg').close();localStorage.bccLangkah='off'")
+    g.evaluate("(async()=>{for(const k of KITS)await delRec(k.id);await kitsLoad()})()");jeda(g,400)
     g.evaluate("(async()=>{$('#dlg').close();openP(fromTpl(TPL.find(t=>t.id=='menu')));P.brand.handle='@kedaipagi';P.brand.logo='Kedai Pagi';P.name='Menu minggu ini';$('#pname').value=P.name;for(const s of P.slides)for(const e of s.els)delete e.ph;commit()})()");jeda(g,1500);g.evaluate("goSlide(1)")
     # 1. layar utama
     g.evaluate("sel=S().els.find(e=>e.slot=='head').id;refresh()");g.click('[data-tab=edit]');jeda(g)
@@ -30,7 +33,7 @@ with sync_playwright() as p:
     g.evaluate("sel=null;refresh()");g.click('[data-tab=atur]');jeda(g);
     def panel(judul,n,extra=''):
         g.evaluate(f"SEC('{judul}').scrollIntoView({{block:'start'}})");jeda(g,400);g.evaluate(f"CAP(SEC('{judul}'),{n},.93,{.16 if n==3 else .07});{extra}");im=ambil(g,kotak(g,"document.querySelector('#panel')"));g.evaluate('LEPAS()');return im
-    a=panel('Identitas',1);g.click('[data-tab=gaya]');jeda(g);b2=panel('Tema warna',2);g.click('[data-tab=atur]');jeda(g);g.click('[data-act=kit]');jeda(g,900);c=panel('Brand kit',3);simpan(jajar([a,b2,c]),'p-brand')
+    a=panel('Identitas',1);g.click('[data-tab=gaya]');jeda(g);b2=panel('Tema warna',2);g.click('[data-tab=atur]');jeda(g);g.click('[data-act=kit]');jeda(g,900);c=panel('Brand',3);simpan(jajar([a,b2,c]),'p-brand')
     # brand kedua, lalu galeri dengan brand terpilih
     g.evaluate("(async()=>{P.brand.handle='@tanamrumah';P.brand.logo='Tanam Rumah';P.theme={...THEMES.find(t=>t.name=='Mint')};P.fonts=['Quicksand','Quicksand'];await saveKit()})()");jeda(g,900)
     g.evaluate("(async()=>{useKit(P,KITS.find(k=>k.name=='Kedai Pagi'));commit();await gallery();$('#gh').value='@kedaipagi'})()");jeda(g,1200)

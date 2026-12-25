@@ -20,7 +20,7 @@
 <main>
  <div id="rail" role="toolbar" aria-label="Tambah">
   <button data-act="naskah" class="hot"><i data-i="paper"></i>Naskah</button>
-  <button data-act="tulis"><i data-i="book"></i>Tulisan</button>
+  <button data-act="tulis"><i data-i="book"></i>Draft</button>
   <button data-act="tpl"><i data-i="layout"></i>Template</button>
   <button data-act="add-text"><i data-i="text"></i>Teks</button>
   <button data-act="add-img"><i data-i="photo"></i>Media</button>
@@ -34,7 +34,7 @@
   <div id="zoom"><button class="ic" data-act="z-out" aria-label="Perkecil"><i data-i="minus"></i></button><button id="zp" data-act="z-fit" title="Pas layar" aria-label="Pas layar">100%</button><button class="ic" data-act="z-in" aria-label="Perbesar"><i data-i="plus"></i></button></div>
   <button class="ic" id="play" data-act="play" aria-label="Putar video" hidden></button>
  </section>
- <div id="strip"><div id="thumbs"></div>
+ <div id="strip"><div id="langkah" role="group" aria-label="Langkah berikutnya" hidden></div><div id="thumbs"></div>
   <div id="sact">
    <button class="ic" data-act="s-dup" aria-label="Duplikat slide" title="Duplikat slide"><i data-i="copy"></i></button>
    <button class="ic" data-act="s-left" aria-label="Geser slide ke kiri" title="Geser ke kiri"><i data-i="left"></i></button>
@@ -43,10 +43,10 @@
   </div></div>
  <aside id="panel"><div id="pbody"></div></aside>
  <nav id="tabs">
-  <button data-tab="layout"><i data-i="layout"></i>Layout</button>
+  <button data-tab="layout"><i data-i="layout"></i>Susunan</button>
   <button data-tab="edit"><i data-i="pencil"></i>Edit</button>
-  <button data-tab="gaya"><i data-i="palette"></i>Gaya</button>
-  <button data-tab="atur"><i data-i="sliders"></i>Atur</button>
+  <button data-tab="gaya"><i data-i="palette"></i>Warna &amp; font</button>
+  <button data-tab="atur"><i data-i="sliders"></i>Brand &amp; ukuran</button>
  </nav>
 </main>
 <dialog id="dlg"><div class="dh"><h2 id="dt" tabindex="-1"></h2><button class="ic" data-act="close" aria-label="Tutup"><i data-i="x"></i></button></div><div id="db"></div></dialog>

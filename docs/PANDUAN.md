@@ -1,15 +1,15 @@
 # Panduan pemakaian
 
-Dari memasang aplikasi, membuat proyek pertama, menyimpan brand, sampai mengekspor. Panduan ini mengikuti versi 1.3.0.
+Dari memasang aplikasi, membuat carousel pertama, menyimpan brand, sampai mengekspor. Panduan ini mengikuti versi 1.4.0.
 
 1. [Memasang](#1-memasang)
 2. [Kenalan dengan layarnya](#2-kenalan-dengan-layarnya)
-3. [Membuat proyek pertama](#3-membuat-proyek-pertama)
+3. [Membuat carousel pertama](#3-membuat-carousel-pertama)
 4. [Membuat brand](#4-membuat-brand)
 5. [Mengatur slide](#5-mengatur-slide)
 6. [Teks, font, dan warna](#6-teks-font-dan-warna)
 7. [Foto, video, dan YouTube](#7-foto-video-dan-youtube)
-8. [Tulisan dan proyek tulisan](#8-tulisan-dan-proyek-tulisan)
+8. [Draft tulisan](#8-draft-tulisan)
 9. [Membuka dan merapikan proyek](#9-membuka-dan-merapikan-proyek)
 10. [Template buatan sendiri](#10-template-buatan-sendiri)
 11. [Ekspor](#11-ekspor)
@@ -43,19 +43,31 @@ xattr -cr "/Applications/Bedaunik Carousel Creator.app"
 
 ![Layar utama dengan nomor penunjuk](gambar/p-layar.jpg)
 
-1. **Baris kiri** untuk memulai dan menambah: Naskah, Tulisan, Template, Teks, Media, YouTube. Di bawahnya ada label, blok, lingkaran, garis, hiasan, panah, dan pilih banyak.
+1. **Baris kiri** untuk memulai dan menambah: Naskah, Draft, Template, Teks, Media, YouTube. Di bawahnya ada label, blok, lingkaran, garis, hiasan, panah, dan pilih banyak.
 2. **Ikon folder** membuka semua carousel yang pernah kamu buat. Di sebelahnya ada nama proyek yang sedang dibuka.
 3. **Slide** yang sedang dikerjakan. Klik elemennya untuk memilih.
 4. **Baris alat** muncul saat ada elemen yang dipilih.
 5. **Daftar slide.** Tombol **+** menambah slide.
-6. **Panel kanan:** Layout untuk susunan, Edit untuk elemen yang dipilih, Gaya untuk warna dan font, Atur untuk ukuran, brand, dan cadangan.
+6. **Panel kanan:** Susunan untuk tata letak slide, Edit untuk elemen yang dipilih, Warna & font, lalu Brand & ukuran yang juga berisi cadangan.
 7. **Ekspor** menyimpan hasilnya jadi gambar, video, atau PDF.
 
 Tidak ada tombol simpan, karena setiap perubahan tersimpan otomatis.
 
-## 3. Membuat proyek pertama
+## 3. Membuat carousel pertama
 
-Satu carousel adalah satu proyek. Ada tiga cara memulai.
+Saat aplikasi dibuka pertama kali, ada tiga langkah singkat.
+
+![Tiga langkah di layar mulai](gambar/p-mulai.jpg)
+
+1. **Kenalan.** Tulis nama akunmu. Nama brand dan logo boleh menyusul.
+2. **Pilih gaya.** Enam pilihan warna dan font. Contohnya sudah memakai namamu.
+3. **Mulai dari mana.** Pilih **Tempel naskah** kalau tulisannya sudah ada, atau **Pilih template** kalau mau mulai dari desain jadi.
+
+Dari sini brandmu sudah tersimpan dan terpilih otomatis untuk carousel berikutnya.
+
+Setelah carouselnya jadi, ikuti penunjuk di atas daftar slide: **Ganti foto**, **Periksa teks**, lalu **Ekspor**. Tiap langkah tercentang sendiri, dan penunjuknya hilang setelah carousel pertamamu diekspor.
+
+Satu carousel adalah satu proyek. Untuk yang berikutnya, ada tiga cara memulai. Mau lihat contoh utuh? Baca [studi kasus media](STUDI-KASUS-MEDIA.md), dari berita sampai siap terbit.
 
 ### Dari template
 
@@ -65,7 +77,7 @@ Tekan **Template**, lalu:
 
 1. Tulis nama akunmu. Cukup sekali, karena akan dipakai lagi di proyek berikutnya.
 2. Pilih kategori, atau ketik di kolom **Cari**.
-3. Pilih **Gaya awal**: terang, gelap, warna asli template, atau brand yang sudah kamu simpan. Belum punya brand? Pilih **Terang** dulu.
+3. Pilih **Warna**: terang, gelap, warna asli template, atau brand yang sudah kamu simpan. Belum punya brand? Pilih **Terang** dulu.
 4. Klik templatenya. Di laptop, arahkan kursor ke gambarnya untuk mengintip slide berikutnya.
 
 Setelah terbuka, klik nama proyek di bagian atas dan ganti supaya gampang dicari.
@@ -74,11 +86,12 @@ Template bergaya khusus, seperti Microblog dan Bedaunik, tetap memakai warnanya 
 
 ### Dari naskah
 
-Cocok kalau tulisannya sudah ada. Naskah **mengganti isi carousel yang sedang dibuka**, jadi mulai dari proyek baru:
+Cocok kalau tulisannya sudah ada. Hasilnya selalu carousel baru, jadi yang sedang dibuka tetap aman.
 
-1. Tekan **Template** dan pilih **Mulai kosong**, kartu pertama di daftar.
-2. Tekan **Naskah**, lalu tempel tulisanmu.
-3. Tekan **Jadikan carousel**.
+1. Tekan **Naskah**, lalu tempel tulisanmu.
+2. Pilih **Warna**: brandmu, terang, gelap, atau warna template.
+3. Pilih template di bawahnya. Gambarnya memakai judul yang kamu tulis, jadi hasilnya langsung terlihat. **Lihat semua** membuka daftar lengkap.
+4. Tekan **Jadikan carousel**.
 
 ![Menempel naskah](gambar/naskah.jpg)
 
@@ -112,34 +125,41 @@ Simpan dan bagikan ke temanmu
 | Bagian pertama | Sampul |
 | `1.` di awal baris | Slide bernomor |
 | `-` di awal baris | Daftar |
-| Kalimat dalam tanda kutip | Slide kutipan |
+| Kalimat dalam tanda kutip | Slide kutipan. `"Kutipan," kata Nama.` juga terbaca, lengkap dengan namanya |
 | Bagian terakhir berisi ajakan | Slide penutup |
 
-Kalau hanya mau menambah slide ke carousel yang sedang dibuka, pilih **Tambah di akhir**. Satu carousel paling banyak 20 slide.
+Mau mengubah carousel yang sedang dibuka? **Tambah di akhir** menambah slide dengan gaya yang sudah ada, dan **Ganti isinya** menukar semua slidenya.
+
+Satu carousel paling banyak 20 slide. Kalau naskahnya lebih panjang, ada peringatan berapa bagian yang tidak ikut. Jendelanya tertutup sebelum selesai? Naskahmu muncul lagi saat dibuka.
 
 ### Dari nol
 
 1. Tekan **Template** dan pilih **Mulai kosong**, kartu pertama di daftar.
-2. Buka tab **Layout** dan pilih susunan untuk slide pertama.
+2. Buka tab **Susunan** dan pilih susunan untuk slide pertama.
 3. Tekan **+** di bawah untuk slide berikutnya, lalu pilih layoutnya.
 
 ## 4. Membuat brand
 
-Brand kit menyimpan nama akun, logo, font, dan warna. Buat sekali, lalu pakai di semua proyek. Punya beberapa akun? Buat satu brand untuk tiap akun.
+Brand menyimpan nama akun, logo, font, dan warna. Yang pertama dibuat di layar mulai. Punya beberapa akun? Buat satu brand untuk tiap akun.
 
-![Tiga langkah membuat brand](gambar/p-brand.jpg)
+1. Buka tab **Brand & ukuran**, bagian **Brand**, lalu tekan **Buat brand baru**.
+2. Isi nama akun dan logonya, lalu pilih gayanya.
 
-1. Buka tab **Atur**, bagian **Identitas**. Isi **Nama akun** dan **Logo teks**, atau unggah gambar lewat **Logo gambar**. Pakai PNG transparan supaya logonya menyatu dengan latar.
-2. Buka tab **Gaya**. Pilih tema warna dan font. Mau warna yang persis? Isi di **Atur warna sendiri**: latar, teks, aksen, blok, dan kartu.
-3. Kembali ke tab **Atur**, bagian **Brand kit**, lalu tekan **Simpan jadi brand kit**.
+**Mau warna dan font yang persis?** Buka carousel yang memakai brand itu, lalu:
 
-Nama brand diambil dari logo teks. Kalau logo teksnya kosong, yang dipakai nama akunnya.
+![Tiga langkah menyesuaikan brand](gambar/p-brand.jpg)
 
-**Memakai brand di proyek baru.** Tekan **Template**, lalu pilih nama brandmu di **Gaya awal** sebelum mengklik template.
+1. Ubah nama akun atau logo di tab **Brand & ukuran**, bagian **Identitas**. Untuk logo gambar, pakai PNG transparan supaya menyatu dengan latar.
+2. Ubah warna dan font di tab **Warna & font**. Kode warna bisa diisi di **Atur warna sendiri**.
+3. Kembali ke bagian **Brand**, lalu tekan **Simpan perubahan brand**.
 
-**Memakai brand di proyek yang sedang dibuka.** Buka tab **Atur**, lalu klik nama brandnya di **Brand kit**. Kalau tidak cocok, tekan urungkan.
+**Memakai brand di proyek baru.** Brand yang terakhir disimpan atau dipakai sudah terpilih otomatis di **Template** dan **Draft**. Mau brand lain? Klik namanya di baris **Warna**.
 
-**Mengubah brand.** Buka proyek yang memakai brand itu, ubah warna atau fontnya, lalu tekan **Simpan jadi brand kit** lagi. Selama namanya sama, brand lama diperbarui. Kalau logo teksnya diganti, tersimpan sebagai brand baru. Proyek lama tidak ikut berubah, jadi klik nama brandnya lagi kalau mau disamakan.
+**Memakai brand di proyek yang sedang dibuka.** Buka tab **Brand & ukuran**, lalu klik nama brandnya di bagian **Brand**. Kalau tidak cocok, tekan urungkan.
+
+**Template favorit.** Buka **Template**, pilih brandmu, lalu tekan bintang di template yang sering dipakai. Template itu muncul paling depan di galeri dan di jendela naskah. Setiap brand punya favoritnya sendiri. Di laptop, bintangnya terlihat saat kursor ada di atas gambarnya.
+
+**Setelah brand diubah,** carousel lama tidak ikut berubah. Klik nama brandnya lagi di carousel itu kalau mau disamakan. Kalau nama brandnya diganti, tersimpan sebagai brand baru.
 
 **Menghapus brand.** Klik tanda silang di sebelah namanya dua kali. Carousel yang sudah memakainya tidak berubah.
 
@@ -159,12 +179,12 @@ Pilihan lain di **Identitas**:
 - Di sebelah kanannya ada tombol duplikat, geser ke kiri, geser ke kanan, dan hapus.
 - Seret gambar kecilnya untuk mengubah urutan. Di HP, tahan sebentar dulu.
 
-**Mengganti susunan.** Buka tab **Layout** dan pilih yang baru. Teks dan foto ikut pindah. Pilih **Tambah slide baru** kalau slide yang sekarang mau dibiarkan.
+**Mengganti susunan.** Buka tab **Susunan** dan pilih yang baru. Teks dan foto ikut pindah. Pilih **Tambah slide baru** kalau slide yang sekarang mau dibiarkan.
 
 **Memindah elemen**
 
 - Klik untuk memilih, seret untuk memindah, tarik sudutnya untuk mengubah ukuran. Titik merah untuk memutar.
-- Kartu bawaan layout membawa isinya saat digeser. Tahan **Alt** kalau hanya mau menggeser kartunya.
+- Kartu bawaan susunan membawa isinya saat digeser. Tahan **Alt** kalau hanya mau menggeser kartunya.
 - **Ke depan** dan **Ke belakang** mengatur tumpukan.
 - **Kunci** membuat elemen tidak tersenggol. Untuk membukanya, klik ikon gembok di daftar **Lapisan** pada tab **Edit**.
 
@@ -172,13 +192,22 @@ Pilihan lain di **Identitas**:
 
 **Menambah elemen.** Pilih **Teks**, **Label**, **Blok**, **Lingkaran**, **Garis**, **Panah**, atau **Hiasan** (ikon bintang) untuk stiker, balon kata, selotip, dan bentuk lain.
 
-**Kalender.** Pilih layout **Kalender**, klik kalendernya, lalu isi bulan dan tanggal yang ditandai di tab **Edit**.
+**Kalender.** Pilih susunan **Kalender**, klik kalendernya, lalu isi bulan dan tanggal yang ditandai di tab **Edit**.
 
-**Ukuran slide.** Buka tab **Atur** dan pilih 4:5, 3:4, 1:1, atau 9:16. Isinya menyesuaikan, tapi cek lagi tiap slide setelah diganti.
+**Ukuran slide.** Buka tab **Brand & ukuran**. Kalau ragu, biarkan di 4:5.
+
+| Ukuran | Untuk |
+|---|---|
+| 4:5 | Carousel dan postingan feed. Paling lazim |
+| 3:4 | Tampilan yang pas di grid profil. Beberapa alat penjadwal belum menerimanya |
+| 1:1 | Postingan kotak |
+| 9:16 | Story, Reels, dan TikTok |
+
+Isinya menyesuaikan saat ukuran diganti, tapi cek lagi tiap slide. Untuk 4:5, nyalakan **Garis batas potongan 3:4 di grid profil** saat mengatur sampul, supaya judulnya tidak terpotong di halaman profil. Garis itu tidak ikut diekspor.
 
 ## 6. Teks, font, dan warna
 
-![Panel Layout, teks, dan foto](gambar/p-panel.jpg)
+![Panel Susunan, teks, dan foto](gambar/p-panel.jpg)
 
 **Menulis.** Klik dua kali teks di slide, atau tulis di tab **Edit**. Kalau tidak ada elemen yang dipilih, tab **Edit** menampilkan semua teks di slide itu sekaligus.
 
@@ -192,11 +221,11 @@ Mau katanya seperti distabilo? Pilih teksnya, lalu nyalakan **Tandai \*kata\* de
 
 **Menyamakan teks.** Setelah mengatur satu judul, tekan **Samakan** di bagian bawah tab **Edit** supaya judul di semua slide ikut.
 
-**Font.** Buka tab **Gaya**. Pilih pasangan font yang sudah jadi, atau pilih font judul dan font isi satu per satu. Untuk font sendiri, pilih **Unggah font** di daftar font (TTF, OTF, WOFF, atau WOFF2).
+**Font.** Buka tab **Warna & font**. Pilih pasangan font yang sudah jadi, atau pilih font judul dan font isi satu per satu. Untuk font sendiri, pilih **Unggah font** di daftar font (TTF, OTF, WOFF, atau WOFF2).
 
-**Warna.** Pilih tema di tab **Gaya**. Pilih **Slide ini saja** kalau hanya mau mengubah satu slide. Di bawahnya ada gradasi, tekstur, bintik film, dan **Atur warna sendiri**.
+**Warna.** Pilih tema di tab **Warna & font**. Pilih **Slide ini saja** kalau hanya mau mengubah satu slide. Di bawahnya ada gradasi, tekstur, bintik film, dan **Atur warna sendiri**.
 
-**Ganti gaya seluruhnya.** Buka tab **Layout**, lalu pilih **Ganti gaya dari template**. Layout, font, dan warnanya mengikuti template, sedangkan teks dan fotomu tetap.
+**Ganti gaya seluruhnya.** Buka tab **Susunan**, lalu tekan **Ganti template** di paling atas. Teks dan fotomu tetap. Di baris **Warna**, pilih brandmu, **Seperti sekarang**, atau **Warna template**. Kalau carouselnya memakai brand, brand itu sudah terpilih.
 
 ## 7. Foto, video, dan YouTube
 
@@ -220,14 +249,14 @@ Mau katanya seperti distabilo? Pilih teksnya, lalu nyalakan **Tandai \*kata\* de
 
 Paling lama 2 menit. Pakai video milikmu atau yang sudah diizinkan pemiliknya.
 
-## 8. Tulisan dan proyek tulisan
+## 8. Draft tulisan
 
 Tempat menyimpan ide dan draft artikel sebelum jadi carousel.
 
-![Menulis draft di Tulisan](gambar/tulisan.jpg)
+![Menulis di Draft](gambar/tulisan.jpg)
 
-1. Tekan **Tulisan**, lalu **Baru**.
-2. Pilih status: **Ide**, **Draft**, **Siap**, atau **Terbit**.
+1. Tekan **Draft**, lalu **Baru**.
+2. Pilih status: **Ide**, **Ditulis**, **Siap**, atau **Terbit**.
 3. Isi nama di kolom **Proyek**, misalnya "Blog" atau "Konten Januari". Tulisan dengan nama proyek yang sama jadi satu kelompok.
 4. Tulis judul dan isinya. Semuanya tersimpan otomatis.
 
@@ -257,7 +286,7 @@ Mau membuat versi baru dari carousel lama? Duplikat dulu, lalu ubah salinannya.
 Untuk format yang rutin dipakai, misalnya tips mingguan atau daftar menu.
 
 1. Rapikan carousel yang mau dijadikan acuan.
-2. Buka tab **Atur**, lalu tekan **Simpan carousel ini jadi template**.
+2. Buka tab **Brand & ukuran**, lalu tekan **Simpan carousel ini jadi template**.
 3. Lain kali, buka **Template**, tab **Template saya**, dan klik templatenya. Yang terbuka adalah salinan, jadi templatenya tidak berubah.
 
 ## 11. Ekspor
@@ -267,7 +296,7 @@ Tekan **mata** di atas untuk melihat pratinjaunya, lalu tekan **Ekspor**.
 ![Jendela ekspor](gambar/ekspor.jpg)
 
 1. Pilih **PNG** untuk hasil paling tajam, atau **JPG** untuk file yang lebih kecil.
-2. Baca peringatannya kalau ada. Tempat foto yang kosong akan terlihat sebagai blok warna, dan teks contoh yang belum diisi tidak ikut diekspor.
+2. Baca peringatannya kalau ada. Kalau nama akun belum diisi, tekan **Isi sekarang**. Tempat foto yang kosong akan terlihat sebagai blok warna, dan teks contoh yang belum diisi tidak ikut diekspor.
 3. Pilih cara menyimpannya:
 
 | Perangkat | Pilihan | Hasilnya |
@@ -287,26 +316,26 @@ Slide berisi video disimpan sebagai MP4 dengan suara. Biarkan layar menyala samp
 
 Fiturnya sama, hanya letaknya yang berbeda:
 
-- **Ikon folder** di atas membuka template, carousel tersimpan, dan template buatanmu.
-- **Baris di bawahnya** berisi Tempel naskah, Tulisan, Teks, foto, dan elemen lain. Geser ke samping untuk melihat semuanya.
-- **Layout, Edit, Gaya, dan Atur** ada di paling bawah. Tekan sekali untuk membuka panelnya, tekan lagi untuk menutup.
+- **Ikon folder** di atas membuka carousel tersimpan dan template buatanmu.
+- **Baris di bawahnya** berisi Naskah, Template, Draft, Teks, Media, dan elemen lain. Geser ke samping untuk melihat semuanya.
+- **Susunan, Edit, Warna & font, dan Brand & ukuran** ada di paling bawah. Tekan sekali untuk membuka panelnya, tekan lagi untuk menutup.
 - **Dua jari** untuk memperbesar slide. Kalau ada elemen yang dipilih, dua jari mengubah ukuran dan memutar elemennya.
 - **Pilih banyak** ada di ujung baris alat.
-- **Panduan singkat** ada di tab **Atur**, bagian **Bantuan**.
+- **Panduan singkat** ada di tab **Brand & ukuran**, bagian **Bantuan**.
 
 ## 13. Cadangan dan pindah perangkat
 
 Semua data hanya ada di perangkatmu. Tidak ada yang dikirim ke internet, jadi cadangannya kamu simpan sendiri.
 
-**Otomatis, di laptop.** Buka tab **Atur**, **Cadangan otomatis**, lalu **Pilih folder**. Setiap perubahan disalin ke folder itu. Kalau datanya hilang, pilih folder yang sama untuk memulihkan.
+**Otomatis, di laptop.** Buka tab **Brand & ukuran**, **Cadangan otomatis**, lalu **Pilih folder**. Setiap perubahan disalin ke folder itu. Kalau datanya hilang, pilih folder yang sama untuk memulihkan.
 
-**Manual, di semua perangkat.** Buka tab **Atur**, lalu tekan **Cadangkan semua**. Hasilnya satu file ZIP berisi semua carousel, tulisan, template, brand kit, foto, video, dan font.
+**Manual, di semua perangkat.** Buka tab **Brand & ukuran**, lalu tekan **Cadangkan semua**. Hasilnya satu file ZIP berisi semua carousel, tulisan, template, brand, foto, video, dan font.
 
 **Pindah perangkat atau ganti HP**
 
 1. Di perangkat lama, tekan **Cadangkan semua**.
 2. Kirim file ZIP itu ke perangkat baru. Jangan diekstrak.
-3. Di perangkat baru, buka tab **Atur** dan tekan **Buka file atau cadangan**.
+3. Di perangkat baru, buka tab **Brand & ukuran** dan tekan **Buka file atau cadangan**.
 
 **Membagikan satu carousel.** Tekan **Carousel ini** di bagian **File proyek**, lalu kirim filenya. Penerimanya membuka lewat **Buka file atau cadangan**.
 
@@ -314,7 +343,7 @@ Menghapus aplikasi di Android juga menghapus datanya. Kalau memakai demo di brow
 
 ## 14. Memperbarui aplikasi
 
-1. Buka tab **Atur** dan tekan **Cadangkan semua**.
+1. Buka tab **Brand & ukuran** dan tekan **Cadangkan semua**.
 2. Tekan **Cek versi**. Kalau ada yang baru, tekan tombol unduhnya.
 3. Pasang di atas versi lama tanpa menghapusnya.
 
@@ -339,9 +368,9 @@ Di Mac, pakai **Cmd** sebagai ganti **Ctrl**.
 
 ## 16. Kalau ada masalah
 
-**Naskah menimpa carousel yang sedang dibuka.** Tekan urungkan. Lain kali, mulai dari template **Mulai kosong** dulu.
+**Isi carousel tertukar setelah menekan Ganti isinya.** Tekan urungkan. Lain kali, pakai **Jadikan carousel** supaya hasilnya jadi carousel baru.
 
-**Nama akun tidak muncul.** Buka tab **Atur**, isi **Nama akun**, dan nyalakan **Tampilkan di semua slide**. Kalau hanya hilang di satu slide, cek **Sembunyikan identitas di slide ini** di tab **Edit**.
+**Nama akun tidak muncul.** Buka tab **Brand & ukuran**, isi **Nama akun**, dan nyalakan **Tampilkan di semua slide**. Kalau hanya hilang di satu slide, cek **Sembunyikan identitas di slide ini** di tab **Edit**.
 
 **Elemen tidak bisa diklik.** Mungkin terkunci. Buka tab **Edit** tanpa memilih apa pun, lalu klik gemboknya di daftar **Lapisan**.
 

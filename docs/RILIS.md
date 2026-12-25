@@ -1,13 +1,25 @@
 Yang baru:
 
-- 86 template baru (total 126), dengan dua kategori baru: **Microblog** untuk tulisan panjang, dan **Bedaunik** dengan 16 gaya tepi yang rapi
-- 66 layout baru (total 129), seperti buku catatan, utas, koran, struk, kamus, bingo, kartu harga, dan pilihan ganda
-- 7 tema baru (total 27) dan 8 hiasan baru (total 26), seperti konfeti, tenda toko, dan gelombang suara
-- Tekstur baru: buku tulis, amplop, papan tulis, dan 16 hiasan tepi
-- Stabilo untuk menandai kata penting, dan garis halaman di tab **Atur**
-- Galeri template memuat gambar sambil digulir, jadi tetap ringan
+- **Layar mulai** untuk pengguna baru: isi nama akun, pilih satu dari enam gaya, lalu langsung mulai. Brandnya tersimpan otomatis
+- **Penunjuk langkah** untuk carousel pertama: ganti foto, periksa teks, ekspor
+- **Brand dan template dipilih di jendela naskah**, dengan gambar kecil yang memakai judulmu sendiri
+- **Template favorit** untuk tiap brand. Tekan bintangnya, dan template itu muncul paling depan
+- Warna dan font brand tetap dipakai saat ganti template
+- **Naskah selalu jadi carousel baru**, jadi yang sedang dibuka tidak tertimpa. Naskah yang belum selesai juga muncul lagi kalau jendelanya tertutup
+- Kutipan seperti `"...," kata Nama.` langsung jadi slide kutipan lengkap dengan namanya
+- Kegunaan tiap ukuran slide tertulis di tombolnya
+- Peringatan kalau naskah lebih dari 20 slide, atau nama akun belum diisi saat ekspor
 
-Isi dan tema carousel lama tetap sama. Untuk memperbarui, pasang di atas versi lama tanpa menghapusnya.
+Nama menu yang berubah:
+
+| Sebelumnya | Sekarang |
+|---|---|
+| Tulisan | Draft |
+| Layout | Susunan |
+| Gaya | Warna & font |
+| Atur | Brand & ukuran |
+
+Isi carousel, brand, tulisan, dan template lama tetap ada. Untuk memperbarui, pasang di atas versi lama tanpa menghapusnya. Supaya aman, tekan **Cadangkan semua** dulu.
 
 | Perangkat | File |
 |---|---|
@@ -19,4 +31,4 @@ Isi dan tema carousel lama tetap sama. Untuk memperbarui, pasang di atas versi l
 | Android 10 ke atas | `Bedaunik-Carousel-Creator-Android.apk` |
 | Tanpa pasang | `Bedaunik-Carousel-Creator-Offline.html` |
 
-Aplikasinya belum bersertifikat berbayar, jadi ada peringatan saat pertama dibuka. Cara memasang dan memakainya ada di [panduan](https://github.com/bedaunik/bedaunik-carousel-creator/blob/main/docs/PANDUAN.md).
+Aplikasinya belum bersertifikat berbayar, jadi ada peringatan saat pertama dibuka. Cara memasang dan memakainya ada di [panduan](https://creator.bedaunik.com/panduan.html).

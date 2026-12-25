@@ -23,7 +23,7 @@ h=h.replace('<link rel="stylesheet" href="app.css">',`<link rel="stylesheet" hre
 <meta property="og:type" content="website"><meta property="og:url" content="${URL_}"><meta property="og:title" content="Bedaunik Carousel Creator"><meta property="og:description" content="${D}"><meta property="og:image" content="${SITUS}og.jpg"><meta name="twitter:card" content="summary_large_image">`)
  .replace(tag,()=>`<script>window.WEBV='${REPO}/releases/latest';window.FPACK=${JSON.stringify(pack)}</script>
 <script src="data.js?${v}"></script><script src="engine.js?${v}"></script><script>fontCss("Zen Kaku Gothic New")</script><script src="app.js?${v}"></script>
-<script>(async()=>{let t;try{t=localStorage.bccNaskah;delete localStorage.bccNaskah}catch(e){}if(!t)return;for(let i=0;i<80&&!(P&&(GAL.on||i>30));i++)await new Promise(r=>setTimeout(r,100));$('#dlg').close();await new Promise(r=>setTimeout(r,120));await saveNow();openP(startStyle(fromTpl(TPL[0],P)));naskah(t);runNaskah(1)})();
+<script>(async()=>{let t;try{t=localStorage.bccNaskah;delete localStorage.bccNaskah}catch(e){}if(!t)return;for(let i=0;i<80&&!(P&&($('#dlg').open||i>30));i++)await new Promise(r=>setTimeout(r,100));$('#dlg').close();await new Promise(r=>setTimeout(r,120));await saveNow();openP(startStyle(fromTpl(TPL[0],P)));await naskah(t);runNaskah(1)})();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>`);
 fs.writeFileSync(path.join(out,'index.html'),h);
 fs.writeFileSync(path.join(out,'manifest.webmanifest'),JSON.stringify({name:'Bedaunik Carousel Creator',short_name:'Carousel Creator',lang:'id',start_url:'./',scope:'./',display:'standalone',background_color:'#18181a',theme_color:'#18181a',icons:[{src:'icon.png',sizes:'1024x1024',type:'image/png'}]}));
@@ -41,14 +41,16 @@ const isi=h=>h.replace('/*PARSE*/',()=>pz).replace(/\b([BN])(400|700|800)\b/g,(_
 const kepala=(t,k,u)=>`<meta name="description" content="${k}"><link rel="canonical" href="${u}"><meta name="theme-color" content="#e74c3c"><link rel="icon" href="demo/icon.png">
 <meta property="og:type" content="website"><meta property="og:url" content="${u}"><meta property="og:title" content="${t}"><meta property="og:description" content="${k}"><meta property="og:image" content="${SITUS}og.jpg"><meta name="twitter:card" content="summary_large_image">`;
 const d=isi(R('situs/index.html').replace('<!--KEPALA-->',kepala(T,D,SITUS)));
-// panduan: isinya dari docs/PANDUAN.md, tampilannya dari situs/panduan.html
-{const md=R('docs/PANDUAN.md'),bag=md.split(/\n(?=## )/),slug=t=>t.toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').trim().replace(/ /g,'-'),daftar=[];
+// panduan dan studi kasus: isinya dari docs/*.md, tampilannya dari situs/panduan.html
+for(const[f,ke,h1,judul,ket,lain]of[['PANDUAN','panduan','Panduan pemakaian','Panduan '+T,'Cara memakai Bedaunik Carousel Creator, dari proyek pertama, brand kit, sampai ekspor.','<a href="studi-kasus-media.html">Contoh nyata: media baru, dari berita sampai siap terbit</a>'],
+ ['STUDI-KASUS-MEDIA','studi-kasus-media','Dari berita sampai siap terbit','Studi kasus media: '+T,'Contoh langkah demi langkah: membuat brand, menempel berita, memilih template, sampai carousel siap terbit.','<a href="panduan.html">Buka panduan lengkap</a>']]){const md=R(`docs/${f}.md`),bag=md.split(/\n(?=## )/),slug=t=>t.toLowerCase().replace(/[^\p{L}\p{N} -]/gu,'').trim().replace(/ /g,'-'),daftar=[];
  const lead=bag[0].split('\n').filter(l=>l&&!/^(#|\d)/.test(l)).join(' ');
  const badan=bag.slice(1).map(b=>{const t=b.match(/^## (.+)/)[1],[,n,j]=t.match(/^(\d+)\. (.+)/);daftar.push(`<li><a href="#${slug(t)}">${j}</a></li>`);
   return `<section id="${slug(t)}"><h2><i>${n}</i>${j}</h2>${marked.parse(b.replace(/^## .+\n/,''))}</section>`}).join('\n')
   .replace(/<p><img src="gambar\/([\w-]+\.jpg)" alt="([^"]*)"><\/p>/g,(_,f,a)=>{fs.mkdirSync(path.join(web,'gambar'),{recursive:true});const p=P('docs/gambar',f),b=fs.readFileSync(p);fs.copyFileSync(p,path.join(web,'gambar',f));
    let i=2;while(!(b[i]==255&&b[i+1]>=0xc0&&b[i+1]<=0xc2))i+=2+b.readUInt16BE(i+2);return `<figure><a href="gambar/${f}" aria-label="Perbesar gambar: ${a}"><img src="gambar/${f}" width="${b.readUInt16BE(i+7)}" height="${b.readUInt16BE(i+5)}" loading="lazy" alt="${a}"></a></figure>`})
   .replace(/<table>/g,'<div class="tb"><table>').replace(/<\/table>/g,'</table></div>');
- fs.writeFileSync(path.join(web,'panduan.html'),isi(R('situs/panduan.html').replace('<!--KEPALA-->',kepala('Panduan '+T,'Cara memakai Bedaunik Carousel Creator, dari proyek pertama, brand kit, sampai ekspor.',SITUS+'panduan.html')).replace('<!--LEAD-->',()=>lead).replaceAll('<!--DAFTAR-->',()=>daftar.join('')).replace('<!--ISI-->',()=>badan)))}
+ const tk=t=>t.replaceAll('href="PANDUAN.md','href="panduan.html').replaceAll('href="STUDI-KASUS-MEDIA.md','href="studi-kasus-media.html');
+ fs.writeFileSync(path.join(web,ke+'.html'),isi(R('situs/panduan.html').replaceAll('<!--JUDUL-->',judul).replace('<!--H1-->',h1).replace('<!--LAIN-->',lain).replace('<!--KEPALA-->',kepala(judul,ket,SITUS+ke+'.html')).replace('<!--LEAD-->',()=>lead).replaceAll('<!--DAFTAR-->',()=>daftar.join('')).replace('<!--ISI-->',()=>tk(badan))))}
 fs.writeFileSync(path.join(web,'index.html'),d);for(const f of fs.readdirSync(P('situs')))if(!f.endsWith('.html'))fs.copyFileSync(P('situs',f),path.join(web,f));fs.copyFileSync(P('docs/gambar/editor.jpg'),path.join(web,'editor.jpg'));
 console.log('www-web',v,Object.keys(pack).length,'font');
