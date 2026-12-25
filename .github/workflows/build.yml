@@ -92,7 +92,7 @@ jobs:
           if [ -n "${BCC_KEYSTORE:-}" ]; then
             cp app/build/outputs/apk/release/app-release.apk out/Bedaunik-Carousel-Creator-Android.apk
             "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs out/*.apk
-          elif [ -n "${{ inputs.release }}" ]; then echo "::error::Rilis butuh rahasia BCC_KEYSTORE_BASE64 dan BCC_KEYSTORE_PASSWORD"; exit 1; fi
+          else echo "::warning::APK tidak ikut dirilis karena kunci belum diatur"; fi
         working-directory: android
         env: { BCC_KEYSTORE_PASSWORD: '${{ secrets.BCC_KEYSTORE_PASSWORD }}' }
       - uses: actions/upload-artifact@v4
@@ -106,5 +106,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: rilis-*, path: rilis, merge-multiple: true }
-      - run: ls -la rilis && (cd rilis && sha256sum * > SHA256SUMS.txt) && gh release create "$TAG" rilis/* --title "Bedaunik Carousel Creator $TAG" --notes-file docs/RILIS.md --target "$GITHUB_SHA"
+      - name: Terbitkan
+        run: |
+          ls -la rilis; (cd rilis && sha256sum * > SHA256SUMS.txt)
+          [ -f rilis/Bedaunik-Carousel-Creator-Android.apk ] || sed -i 's/^| Android 10 ke atas .*/| Android 10 ke atas | menyusul |/' docs/RILIS.md
+          if gh release view "$TAG" >/dev/null 2>&1; then gh release upload "$TAG" rilis/* --clobber && gh release edit "$TAG" --notes-file docs/RILIS.md
+          else gh release create "$TAG" rilis/* --title "Bedaunik Carousel Creator $TAG" --notes-file docs/RILIS.md --target "$GITHUB_SHA"; fi
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.release }}' }
